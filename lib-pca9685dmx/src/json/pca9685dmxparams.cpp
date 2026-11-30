@@ -24,6 +24,7 @@
  */
 
 #include <cstdint>
+#include <cstdio>
 
 #include "json/pca9685dmxparamsconst.h"
 #include "pca9685dmx.h"
@@ -45,7 +46,7 @@ void Pca9685DmxParams::SetMode(std::string_view value) {
 }
 
 void Pca9685DmxParams::Store(std::string_view buffer) {
-    ParseJsonWithTable(buffer,kPca9685DmxKeys);
+    ParseJsonWithTable(buffer, kPca9685DmxKeys);
     ConfigStore::Instance().Store(&store_dmxpwm, &ConfigurationStore::dmx_pwm);
 }
 
