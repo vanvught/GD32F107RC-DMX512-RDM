@@ -31,7 +31,7 @@
 #include "pixeldmxstore.h"
 #include "pixeltype.h"
 #include "pixeldmxconfiguration.h"
-#include "rdmdeviceresponder.h"
+#include "rdm_deviceresponder.h"
 #include "pixeldmx_debug.h"
 
 void PixelDmxParamsRdm::SetDataImpl([[maybe_unused]] uint32_t port_index, const uint8_t* data, uint32_t length, [[maybe_unused]] bool do_update) {
@@ -80,7 +80,7 @@ void PixelDmxParamsRdm::SetDataImpl([[maybe_unused]] uint32_t port_index, const 
 
             char description[rdm::personality::kDescriptionMaxLength];
             pixeldmx::paramsdmx::SetPersonalityDescription(description);
-            auto* personality = RDMDeviceResponder::Get()->GetPersonality(rdm::kRootDevice, 1);
+            auto* personality = rdm::DeviceResponder::Get()->GetPersonality(rdm::kRootDevice, 1);
             personality->SetDescription(description);
 
             dmxled_store::SaveType(std::to_underlying(configuration.GetType()));

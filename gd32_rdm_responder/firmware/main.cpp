@@ -29,9 +29,9 @@
 #include "displayudf.h"
 #include "board_statusled.h"
 #include "json/displayudfparams.h"
-#include "rdmdevice.h"
-#include "rdmresponder.h"
-#include "rdmpersonality.h"
+#include "rdm_device.h"
+#include "rdm_responder.h"
+#include "rdm_personality.h"
 #include "json/pixeldmxparams.h"
 #include "pixeldmxparamsrdm.h"
 #include "pixeltestpattern.h"
@@ -81,20 +81,20 @@ int main() // NOLINT
 
 #if defined(CONFIG_RDM_MANUFACTURER_PIDS_SET)
     static constexpr auto kPersonalityCount = static_cast<uint32_t>(pixel::LedType::kUndefined);
-    RdmPersonality* personalities[kPersonalityCount];
+    rdm::Personality* personalities[kPersonalityCount];
 
     for (uint32_t index = 0; index < kPersonalityCount; index++) {
         const auto* description = pixel::GetTypeName(static_cast<pixel::LedType>(index));
-        personalities[index] = new RdmPersonality(description, &pixeldmx);
+        personalities[index] = new rdm::Personality(description, &pixeldmx);
     }
 
-    RDMResponder rdm_responder(personalities, kPersonalityCount, static_cast<uint32_t>(pixeldmx.GetType()) + 1U);
+    rdm::Responder rdm_responder(personalities, kPersonalityCount, static_cast<uint32_t>(pixeldmx.GetType()) + 1U);
 #else
     char description[rdm::personality::kDescriptionMaxLength];
     pixeldmx::paramsdmx::SetPersonalityDescription(description);
 
-    RdmPersonality* personalities[2] = {new RdmPersonality(description, &pixeldmx), new RdmPersonality("Config mode", &pixeldmx_paramsrdm)};
-    RDMResponder rdm_responder(personalities, 2);
+    rdm::Personality* personalities[2] = {new rdm::Personality(description, &pixeldmx), new rdm::Personality("Config mode", &pixeldmx_paramsrdm)};
+    rdm::Responder rdm_responder(personalities, 2);
 #endif // CONFIG_RDM_MANUFACTURER_PIDS_SET
     rdm_responder.Init();
     rdm_responder.Start();

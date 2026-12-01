@@ -32,7 +32,7 @@
 #include "rdm_slotinfo.h"
 #include "dmxnodeoutputrdmpixel.h"
 #include "firmware/debug/debug_debug.h"
-#include "rdmpersonality.h"
+#include "rdm_personality.h"
 
 namespace pixeldmx::paramsdmx {
 enum class SlotsInfo {

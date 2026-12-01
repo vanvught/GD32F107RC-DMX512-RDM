@@ -30,7 +30,7 @@
 #include "pixelpatterns.h"
 #include "pixeltestpattern.h"
 #include "displayudf.h"
-#include "rdmresponder.h"
+#include "rdm_responder.h"
 
 namespace rdm::selftest
 {
@@ -51,13 +51,13 @@ bool Set(uint8_t self_test)
 
     if (static_cast<pixelpatterns::Pattern>(self_test) != pixelpatterns::Pattern::kNone)
     {
-        RDMResponder::Get()->DmxDisableOutput(true);
+        rdm::Responder::Get()->DmxDisableOutput(true);
         Display::Get()->ClearLine(6);
         Display::Get()->Printf(6, "%s:%u", PixelPatterns::GetName(static_cast<pixelpatterns::Pattern>(self_test)), self_test);
     }
     else
     {
-        RDMResponder::Get()->DmxDisableOutput(false);
+        rdm::Responder::Get()->DmxDisableOutput(false);
         DisplayUdf::Get()->Show();
     }
 

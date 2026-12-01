@@ -32,7 +32,7 @@
 #include "json/displayudfparams.h"
 #include "dmxnodenode.h"
 #include "dmxnodemsgconst.h"
-#include "rdmpersonality.h"
+#include "rdm_personality.h"
 #include "artnetrdmresponder.h"
 #include "json/pca9685dmxparams.h"
 #include "pca9685dmx.h"
@@ -74,7 +74,7 @@ int main() // NOLINT
     node.SetRdm(static_cast<uint32_t>(0), true);
     node.SetOutput(pca9685_dmx.GetPCA9685DmxSet());
 
-    RdmPersonality* rdm_personalities[1] = {new RdmPersonality(description, pca9685_dmx.GetPCA9685DmxSet())};
+    rdm::Personality* rdm_personalities[1] = {new rdm::Personality(description, pca9685_dmx.GetPCA9685DmxSet())};
     ArtNetRdmResponder rdm_responder(rdm_personalities, 1);
 
     node.SetRdmResponder(&rdm_responder);

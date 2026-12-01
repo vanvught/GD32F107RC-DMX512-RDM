@@ -23,8 +23,8 @@
  * THE SOFTWARE.
  */
 
-#include "rdmidentify.h"
-#include "rdmresponder.h"
+#include "rdm_identify.h"
+#include "rdm_responder.h"
 #include "pixeltestpattern.h"
 
 #include "firmware/debug/debug_debug.h"
@@ -32,7 +32,7 @@
 static bool s_is_on = false;
 static pixelpatterns::Pattern s_pattern;
 
-void RDMIdentify::On(Mode mode) {
+void rdm::Identify::On(Mode mode) {
     DEBUG_ENTRY();
     DEBUG_PRINTF("Mode=%u, s_is_on=%s", static_cast<unsigned>(mode), s_is_on ? "true" : "false");
 
@@ -40,20 +40,20 @@ void RDMIdentify::On(Mode mode) {
         s_is_on = true;
         s_pattern = PixelTestPattern::Get()->GetPattern();
         PixelTestPattern::Get()->SetPattern(pixelpatterns::Pattern::kFade);
-        RDMResponder::Get()->DmxDisableOutput(true);
+        rdm::Responder::Get()->DmxDisableOutput(true);
     }
 
     DEBUG_EXIT();
 }
 
-void RDMIdentify::Off([[maybe_unused]] Mode mode) {
+void rdm::Identify::Off([[maybe_unused]] Mode mode) {
     DEBUG_ENTRY();
     DEBUG_PRINTF("Mode=%u, s_is_on=%s", static_cast<unsigned>(mode), s_is_on ? "true" : "false");
 
     if (s_is_on) {
         s_is_on = false;
         PixelTestPattern::Get()->SetPattern(s_pattern);
-        RDMResponder::Get()->DmxDisableOutput(pixelpatterns::Pattern::kNone != s_pattern);
+        rdm::Responder::Get()->DmxDisableOutput(pixelpatterns::Pattern::kNone != s_pattern);
     }
 
     DEBUG_EXIT();

@@ -27,7 +27,7 @@
 
 #include "common/utils/utils_flags.h"
 #include "pixeltype.h"
-#include "rdmresponder.h"
+#include "rdm_responder.h"
 #include "pixeldmxconfiguration.h"
 #include "pixeltestpattern.h"
 #include "pixelpatterns.h"
@@ -35,7 +35,7 @@
 #include "firmware/pixeldmx/show.h"
 #include "firmware/debug/debug_debug.h"
 
-void RDMResponder::PersonalityUpdate(uint32_t personality) {
+void rdm::Responder::PersonalityUpdate(uint32_t personality) {
     DEBUG_PRINTF("personality=%u", static_cast<unsigned>(personality));
 
 #ifdef CONFIG_RDM_MANUFACTURER_PIDS_SET
