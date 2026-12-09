@@ -74,8 +74,10 @@ int main() // NOLINT
     node.SetRdm(static_cast<uint32_t>(0), true);
     node.SetOutput(pca9685_dmx.GetPCA9685DmxSet());
 
-    rdm::Personality* rdm_personalities[1] = {new rdm::Personality(description, pca9685_dmx.GetPCA9685DmxSet())};
-    ArtNetRdmResponder rdm_responder(rdm_personalities, 1);
+    rdm::Personality personality(description, pca9685_dmx.GetPCA9685DmxSet());
+    std::array<rdm::Personality*, 1> personalities{&personality};
+    
+    ArtNetRdmResponder rdm_responder(personalities.data(), personalities.size());
 
     node.SetRdmResponder(&rdm_responder);
 

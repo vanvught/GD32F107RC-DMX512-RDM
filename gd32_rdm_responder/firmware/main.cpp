@@ -23,6 +23,8 @@
  */
 
 #include <cstdio>
+#include <array>
+#include <optional>
 
 #include "board.h"
 #include "watchdog.h"
@@ -79,22 +81,34 @@ int main() { // NOLINT
     PixelDmxParamsRdm pixeldmx_paramsrdm;
 
 #ifdef CONFIG_RDM_MANUFACTURER_PIDS_SET
+
     static constexpr auto kPersonalityCount = static_cast<uint32_t>(pixel::LedType::kUndefined);
-    rdm::Personality* personalities[kPersonalityCount];
+
+    std::array<std::optional<rdm::Personality>, kPersonalityCount> personality_storage;
+    std::array<rdm::Personality*, kPersonalityCount> personalities;
 
     for (uint32_t index = 0; index < kPersonalityCount; index++) {
         const auto* description = pixel::GetTypeName(static_cast<pixel::LedType>(index));
-        personalities[index] = new rdm::Personality(description, &pixeldmx);
+        personalities[index] = &personality_storage[index].emplace(description, &pixeldmx);
     }
 
-    rdm::Responder rdm_responder(personalities, kPersonalityCount, static_cast<uint32_t>(pixeldmx.GetType()) + 1U);
+    rdm::Responder rdm_responder(personalities.data(), personalities.size(), static_cast<uint32_t>(pixeldmx.GetType()) + 1U);
+
 #else
+
     char description[rdm::personality::kDescriptionMaxLength];
+
     pixeldmx::paramsdmx::SetPersonalityDescription(description);
 
-    rdm::Personality* personalities[2] = {new rdm::Personality(description, &pixeldmx), new rdm::Personality("Config mode", &pixeldmx_paramsrdm)};
-    rdm::Responder rdm_responder(personalities, 2);
+    rdm::Personality personality(description, &pixeldmx);
+    rdm::Personality personality_config("Config mode", &pixeldmx_paramsrdm);
+
+    std::array<rdm::Personality*, 2> personalities{&personality, &personality_config};
+
+    rdm::Responder rdm_responder(personalities.data(), personalities.size());
+
 #endif // CONFIG_RDM_MANUFACTURER_PIDS_SET
+
     rdm_responder.Init();
     rdm_responder.Start();
     rdm_responder.DmxDisableOutput(!kIsConfigMode && (kTestPattern != pixelpatterns::Pattern::kNone));
