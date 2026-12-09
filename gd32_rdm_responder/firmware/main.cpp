@@ -54,12 +54,11 @@ void RebootHandler() {
 }
 } // namespace board
 
-int main() // NOLINT
-{
+int main() { // NOLINT
     board::Init();
     DisplayUdf display;
     ConfigStore config_store;
-#if !defined(NO_EMAC)
+#ifndef NO_EMAC
     network::Init();
 #endif // NO_EMAC
     FirmwareVersion fw(kSoftwareVersion, __DATE__, __TIME__);
@@ -79,7 +78,7 @@ int main() // NOLINT
 
     PixelDmxParamsRdm pixeldmx_paramsrdm;
 
-#if defined(CONFIG_RDM_MANUFACTURER_PIDS_SET)
+#ifdef CONFIG_RDM_MANUFACTURER_PIDS_SET
     static constexpr auto kPersonalityCount = static_cast<uint32_t>(pixel::LedType::kUndefined);
     rdm::Personality* personalities[kPersonalityCount];
 
@@ -111,7 +110,7 @@ int main() // NOLINT
         puts("Config mode");
     }
 
-#if !defined(NO_EMAC)
+#ifndef NO_EMAC
     RemoteConfig remote_config(remoteconfig::Output::PIXEL);
 #endif // NO_EMAC
 
@@ -138,11 +137,11 @@ int main() // NOLINT
     for (;;) {
         watchdog::Feed();
         rdm_responder.Run();
-#if !defined(NO_EMAC)
-        network::Run();
-#endif // NO_EMAC
         pixel_test_pattern.Run();
         display.Run();
         board::Run();
+#ifndef NO_EMAC
+        network::Run();
+#endif // NO_EMAC
     }
 }
