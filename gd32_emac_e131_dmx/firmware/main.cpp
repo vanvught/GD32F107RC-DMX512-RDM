@@ -47,7 +47,7 @@
 namespace board {
 void RebootHandler() {
     Dmx::Get()->Blackout();
-    E131Bridge::Get()->Stop();
+    E131Node::Get()->Stop();
 }
 } // namespace board
 
