@@ -23,11 +23,10 @@
  * THE SOFTWARE.
  */
 
-#ifndef JSON_PIXELDMXPARAMSCONST_H_
-#define JSON_PIXELDMXPARAMSCONST_H_
+#ifndef LIB_PIXELDMX_INCLUDE_JSON_PIXELDMXPARAMSCONST_H_
+#define LIB_PIXELDMX_INCLUDE_JSON_PIXELDMXPARAMSCONST_H_
 
 #include "json/json_key.h"
-#include "common/utils/utils_hash.h"
 
 namespace json {
 struct PixelDmxParamsConst {
@@ -55,28 +54,29 @@ struct PixelDmxParamsConst {
     static constexpr auto kStartUniPort16 = json::MakeKey("start_uni_port_16");
 #endif // CONFIG_DMXNODE_PIXEL_MAX_PORTS == 16
 
-    static constexpr json::KeyDefinition kStartUniPort[] = {kStartUniPort1, //
+    static constexpr json::KeyDefinition kStartUniPort[] = {
+        kStartUniPort1, //
 #if (CONFIG_DMXNODE_PIXEL_MAX_PORTS > 1)
-                                                            kStartUniPort2, //
-                                                            kStartUniPort3, //
-                                                            kStartUniPort4, //
-                                                            kStartUniPort5, //
-                                                            kStartUniPort6, //
-                                                            kStartUniPort7, //
-                                                            kStartUniPort8, //
+        kStartUniPort2, //
+        kStartUniPort3, //
+        kStartUniPort4, //
+        kStartUniPort5, //
+        kStartUniPort6, //
+        kStartUniPort7, //
+        kStartUniPort8, //
 #if CONFIG_DMXNODE_PIXEL_MAX_PORTS == 16
-                                                            kStartUniPort9,  //
-                                                            kStartUniPort10, //
-                                                            kStartUniPort11, //
-                                                            kStartUniPort12, //
-                                                            kStartUniPort13, //
-                                                            kStartUniPort14, //
-                                                            kStartUniPort15, //
-                                                            kStartUniPort16
+        kStartUniPort9,  //
+        kStartUniPort10, //
+        kStartUniPort11, //
+        kStartUniPort12, //
+        kStartUniPort13, //
+        kStartUniPort14, //
+        kStartUniPort15, //
+        kStartUniPort16, //
 #endif // CONFIG_DMXNODE_PIXEL_MAX_PORTS == 16
 #endif // (CONFIG_DMXNODE_PIXEL_MAX_PORTS > 1)
     };
 };
 } // namespace json
 
-#endif // JSON_PIXELDMXPARAMSCONST_H_
+#endif // LIB_PIXELDMX_INCLUDE_JSON_PIXELDMXPARAMSCONST_H_

@@ -1,5 +1,5 @@
-#ifndef DUMMY_H_
-#define DUMMY_H_
+#ifndef LIB_DMXLED_INCLUDE_DUMMY_H_
+#define LIB_DMXLED_INCLUDE_DUMMY_H_
 
 
-#endif  // DUMMY_H_
+#endif // LIB_DMXLED_INCLUDE_DUMMY_H_

@@ -22,8 +22,8 @@
  * THE SOFTWARE.
  */
 
-#ifndef PIXELDMX_H_
-#define PIXELDMX_H_
+#ifndef LIB_PIXELDMX_INCLUDE_PIXELDMX_H_
+#define LIB_PIXELDMX_INCLUDE_PIXELDMX_H_
 
 #ifndef CONFIG_PIXELDMX_NO_OPTIMIZE
 #pragma GCC push_options
@@ -44,7 +44,7 @@
 #include "dmxnode.h"
 #ifdef RDM_RESPONDER
 #include "rdm_slotinfo.h"
-#endif
+#endif // RDM_RESPONDER
 #include "pixeldmx_debug.h"
 
 #if defined(OUTPUT_DMX_PIXEL) && defined(RDM_RESPONDER) && !defined(NODE_ARTNET)
@@ -83,7 +83,7 @@ class PixelDmx final : public PixelDmxConfiguration {
         PIXELDMX_DEBUG_ENTRY();
         PixelDmxConfiguration::Validate(1);
 
-        if constexpr (kDebugPixelDmxEnabled) {
+        if constexpr (pixeldmx::kDebugEnabled) {
             PixelDmxConfiguration::Print();
         }
 
@@ -340,7 +340,7 @@ class PixelDmx final : public PixelDmxConfiguration {
 
         return true;
     }
-#endif
+#endif // RDM_RESPONDER
 
     // Art-Net ArtPollReply
     uint32_t GetUserData() { return 0; }
@@ -365,4 +365,4 @@ class PixelDmx final : public PixelDmxConfiguration {
 #ifndef CONFIG_PIXELDMX_NO_OPTIMIZE
 #pragma GCC pop_options
 #endif // CONFIG_PIXELDMX_NO_OPTIMIZE
-#endif // PIXELDMX_H_
+#endif // LIB_PIXELDMX_INCLUDE_PIXELDMX_H_

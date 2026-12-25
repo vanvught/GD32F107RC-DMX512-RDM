@@ -23,31 +23,46 @@
  * THE SOFTWARE.
  */
 
-#ifndef PIXELDMX_DEBUG_H_
-#define PIXELDMX_DEBUG_H_
+#ifndef LIB_PIXELDMX_INCLUDE_PIXELDMX_DEBUG_H_
+#define LIB_PIXELDMX_INCLUDE_PIXELDMX_DEBUG_H_
 
 #include "firmware/debug/debug_debug.h"
 
+namespace pixeldmx {
+inline constexpr bool kDebugEnabled =
 #ifdef DEBUG_PIXELDMX
-inline constexpr bool kDebugPixelDmxEnabled = true;
-#define PIXELDMX_DEBUG_ENTRY() DEBUG_ENTRY()
-#define PIXELDMX_DEBUG_EXIT() DEBUG_EXIT()
-#define PIXELDMX_DEBUG_PRINTF(...) DEBUG_PRINTF(__VA_ARGS__)
-#define PIXELDMX_DEBUG_PUTS(...) DEBUG_PUTS(__VA_ARGS__)
+    true;
 #else
-inline constexpr bool kDebugPixelDmxEnabled = false;
-#define PIXELDMX_DEBUG_ENTRY() \
-    do {                       \
-    } while (false)
-#define PIXELDMX_DEBUG_EXIT() \
-    do {                      \
-    } while (false)
-#define PIXELDMX_DEBUG_PRINTF(...) \
-    do {                           \
-    } while (false)
-#define PIXELDMX_DEBUG_PUTS(...) \
-    do {                         \
-    } while (false)
+    false;
 #endif // DEBUG_PIXELDMX
+} // namespace pixeldmx
 
-#endif // PIXELDMX_DEBUG_H_
+#define PIXELDMX_DEBUG_ENTRY()                   \
+    do {                                         \
+        if constexpr (pixeldmx::kDebugEnabled) { \
+            DEBUG_ENTRY();                       \
+        }                                        \
+    } while (false)
+
+#define PIXELDMX_DEBUG_EXIT()                    \
+    do {                                         \
+        if constexpr (pixeldmx::kDebugEnabled) { \
+            DEBUG_EXIT();                        \
+        }                                        \
+    } while (false)
+
+#define PIXELDMX_DEBUG_PRINTF(...)               \
+    do {                                         \
+        if constexpr (pixeldmx::kDebugEnabled) { \
+            DEBUG_PRINTF(__VA_ARGS__);           \
+        }                                        \
+    } while (false)
+
+#define PIXELDMX_DEBUG_PUTS(...)                 \
+    do {                                         \
+        if constexpr (pixeldmx::kDebugEnabled) { \
+            DEBUG_PUTS(__VA_ARGS__);             \
+        }                                        \
+    } while (false)
+
+#endif // LIB_PIXELDMX_INCLUDE_PIXELDMX_DEBUG_H_

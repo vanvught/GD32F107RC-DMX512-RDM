@@ -22,8 +22,8 @@
  * THE SOFTWARE.
  */
 
-#ifndef PIXELTYPE_H_
-#define PIXELTYPE_H_
+#ifndef LIB_PIXEL_INCLUDE_PIXELTYPE_H_
+#define LIB_PIXEL_INCLUDE_PIXELTYPE_H_
 
 #include <cstdint>
 #include <cstring>
@@ -306,4 +306,4 @@ inline uint8_t ConvertTxH(float tx_h) {
 }
 } // namespace pixel
 
-#endif // PIXELTYPE_H_
+#endif // LIB_PIXEL_INCLUDE_PIXELTYPE_H_

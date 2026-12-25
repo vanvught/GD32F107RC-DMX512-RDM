@@ -23,8 +23,8 @@
  * THE SOFTWARE.
  */
 
-#ifndef PCA9685DMXSTORE_H_
-#define PCA9685DMXSTORE_H_
+#ifndef LIB_PCA9685DMX_INCLUDE_PCA9685DMXSTORE_H_
+#define LIB_PCA9685DMX_INCLUDE_PCA9685DMXSTORE_H_
 
 #include <cstdint>
 
@@ -37,4 +37,4 @@ inline void SaveDmxStartAddress(uint16_t dmx_start_address) {
 }
 } // namespace dmxpwm_store
 
-#endif // PCA9685DMXSTORE_H_
+#endif // LIB_PCA9685DMX_INCLUDE_PCA9685DMXSTORE_H_

@@ -29,6 +29,7 @@
 
 #include "i2c.h"
 #include "pca9685.h"
+#include "debug.h"
 
 #define DIV_ROUND_UP(n, d) (((n) + static_cast<float>(d) - 1) / static_cast<float>(d))
 
@@ -46,7 +47,7 @@ enum TPCA9685Reg {
     kPcA9685RegAllLedOnH = 0xFB,
     kPcA9685RegAllLedOffL = 0xFC,
     kPcA9685RegAllLedOffH = 0xFD,
-    kPcA9685RegPreScale = 0xFE
+    kPcA9685RegPreScale = 0xFE,
 };
 
 #define PCA9685_PRE_SCALE_MIN 0x03
@@ -63,21 +64,21 @@ enum TPCA9685Mode1 {
     kPcA9685ModE1Sleep = 1U << 4,
     kPcA9685ModE1Ai = 1U << 5,
     kPcA9685ModE1Extclk = 1U << 6,
-    kPcA9685ModE1Restart = 1U << 7
+    kPcA9685ModE1Restart = 1U << 7,
 };
 
 /*
  * 7.3.2 Mode register 2, MODE2
  */
-enum TPCA9685Mode2 { 
-	kPcA9685ModE2Outdrv = 1U << 2, 
-	kPcA9685ModE2Och = 1U << 3, 
-	kPcA9685ModE2Invrt = 1U << 4 
+enum TPCA9685Mode2 {
+    kPcA9685ModE2Outdrv = 1U << 2,
+    kPcA9685ModE2Och = 1U << 3,
+    kPcA9685ModE2Invrt = 1U << 4,
 };
 
-enum TPCA9685Och { 
-	kPcA9685OchStop = 0, 
-	kPcA9685OchAck = 1U << 3
+enum TPCA9685Och {
+    kPcA9685OchStop = 0,
+    kPcA9685OchAck = 1U << 3,
 };
 
 PCA9685::PCA9685(uint8_t address) : address_(address) {
@@ -296,49 +297,50 @@ uint16_t PCA9685::CalcFrequency(uint32_t pre_scale) {
 }
 
 void PCA9685::Dump() {
-#ifndef NDEBUG
-    uint8_t reg = I2cReadReg(kPcA9685RegModE1);
+    if constexpr (pca9685::kDebugEnabled) {
+        uint8_t reg = I2cReadReg(kPcA9685RegModE1);
 
-    printf("MODE1 - Mode register 1 (address 00h) : %02Xh\n", reg);
-    printf("\tbit 7 - RESTART : Restart %s\n", reg & kPcA9685ModE1Restart ? "enabled" : "disabled");
-    printf("\tbit 6 - EXTCLK  : %s\n", reg & kPcA9685ModE1Extclk ? "Use EXTCLK pin clock" : "Use internal clock");
-    printf("\tbit 5 - AI      : Register Auto-Increment %s\n", reg & kPcA9685ModE1Ai ? "enabled" : "disabled");
-    printf("\tbit 4 - SLEEP   : %s\n", reg & kPcA9685ModE1Sleep ? "Low power mode. Oscillator off" : "Normal mode");
-    printf("\tbit 3 - SUB1    : PCA9685 %s to I2C-bus subaddress 1\n", reg & kPcA9685ModE1SuB1 ? "responds" : "does not respond");
-    printf("\tbit 2 - SUB1    : PCA9685 %s to I2C-bus subaddress 2\n", reg & kPcA9685ModE1SuB2 ? "responds" : "does not respond");
-    printf("\tbit 1 - SUB1    : PCA9685 %s to I2C-bus subaddress 3\n", reg & kPcA9685ModE1SuB3 ? "responds" : "does not respond");
-    printf("\tbit 0 - ALLCALL : PCA9685 %s to LED All Call I2C-bus address\n", reg & kPcA9685ModE1Allcall ? "responds" : "does not respond");
+        printf("MODE1 - Mode register 1 (address 00h) : %02Xh\n", reg);
+        printf("\tbit 7 - RESTART : Restart %s\n", reg & kPcA9685ModE1Restart ? "enabled" : "disabled");
+        printf("\tbit 6 - EXTCLK  : %s\n", reg & kPcA9685ModE1Extclk ? "Use EXTCLK pin clock" : "Use internal clock");
+        printf("\tbit 5 - AI      : Register Auto-Increment %s\n", reg & kPcA9685ModE1Ai ? "enabled" : "disabled");
+        printf("\tbit 4 - SLEEP   : %s\n", reg & kPcA9685ModE1Sleep ? "Low power mode. Oscillator off" : "Normal mode");
+        printf("\tbit 3 - SUB1    : PCA9685 %s to I2C-bus subaddress 1\n", reg & kPcA9685ModE1SuB1 ? "responds" : "does not respond");
+        printf("\tbit 2 - SUB1    : PCA9685 %s to I2C-bus subaddress 2\n", reg & kPcA9685ModE1SuB2 ? "responds" : "does not respond");
+        printf("\tbit 1 - SUB1    : PCA9685 %s to I2C-bus subaddress 3\n", reg & kPcA9685ModE1SuB3 ? "responds" : "does not respond");
+        printf("\tbit 0 - ALLCALL : PCA9685 %s to LED All Call I2C-bus address\n", reg & kPcA9685ModE1Allcall ? "responds" : "does not respond");
 
-    reg = I2cReadReg(kPcA9685RegModE2);
+        reg = I2cReadReg(kPcA9685RegModE2);
 
-    printf("\nMODE2 - Mode register 2 (address 01h) : %02Xh\n", reg);
-    printf("\tbit 7 to 5      : Reserved\n");
-    printf("\tbit 4 - INVRT   : Output logic state %sinverted\n", reg & kPcA9685ModE2Invrt ? "" : "not ");
-    printf("\tbit 3 - OCH     : Outputs change on %s\n", reg & kPcA9685ModE2Och ? "ACK" : "STOP command");
-    printf("\tbit 2 - OUTDRV  : The 16 LEDn outputs are configured with %s structure\n", reg & kPcA9685ModE2Outdrv ? "a totem pole" : "an open-drain");
-    printf("\tbit 10- OUTNE   : %01x\n", reg & 0x3);
+        printf("\nMODE2 - Mode register 2 (address 01h) : %02Xh\n", reg);
+        printf("\tbit 7 to 5      : Reserved\n");
+        printf("\tbit 4 - INVRT   : Output logic state %sinverted\n", reg & kPcA9685ModE2Invrt ? "" : "not ");
+        printf("\tbit 3 - OCH     : Outputs change on %s\n", reg & kPcA9685ModE2Och ? "ACK" : "STOP command");
+        printf("\tbit 2 - OUTDRV  : The 16 LEDn outputs are configured with %s structure\n", reg & kPcA9685ModE2Outdrv ? "a totem pole" : "an open-drain");
+        printf("\tbit 10- OUTNE   : %01x\n", reg & 0x3);
 
-    reg = I2cReadReg(kPcA9685RegPreScale);
+        reg = I2cReadReg(kPcA9685RegPreScale);
 
-    printf("\nPRE_SCALE register (address FEh) : %02Xh\n", reg);
-    printf("\t Frequency : %d Hz\n", CalcFrequency(reg));
+        printf("\nPRE_SCALE register (address FEh) : %02Xh\n", reg);
+        printf("\t Frequency : %d Hz\n", CalcFrequency(reg));
 
-    puts("");
+        puts("");
 
-    uint16_t on, off;
+        uint16_t on{};
+        uint16_t off{};
 
-    for (uint32_t led = 0; led <= 15; led++) {
-        Read(led, &on, &off);
-        printf("LED%d_ON  : %04x\n", led, on);
-        printf("LED%d_OFF : %04x\n", led, off);
+        for (uint32_t led = 0; led <= 15; led++) {
+            Read(led, &on, &off);
+            printf("LED%d_ON  : %04x\n", led, on);
+            printf("LED%d_OFF : %04x\n", led, off);
+        }
+
+        puts("");
+
+        Read(16, &on, &off);
+        printf("ALL_LED_ON  : %04x\n", on);
+        printf("ALL_LED_OFF : %04x\n", off);
     }
-
-    puts("");
-
-    Read(16, &on, &off);
-    printf("ALL_LED_ON  : %04x\n", on);
-    printf("ALL_LED_OFF : %04x\n", off);
-#endif // NDEBUG
 }
 
 void PCA9685::AutoIncrement(bool mode) {

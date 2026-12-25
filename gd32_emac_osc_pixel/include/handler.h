@@ -62,4 +62,4 @@ private:
 	PixelDmx *pixel_dmx_;
 };
 
-#endif /* HANDLER_H_ */
+#endif // HANDLER_H_

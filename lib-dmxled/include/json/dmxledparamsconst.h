@@ -22,8 +22,8 @@
  * THE SOFTWARE.
  */
 
-#ifndef JSON_DMXLEDPARAMSCONST_H_
-#define JSON_DMXLEDPARAMSCONST_H_
+#ifndef LIB_DMXLED_INCLUDE_JSON_DMXLEDPARAMSCONST_H_
+#define LIB_DMXLED_INCLUDE_JSON_DMXLEDPARAMSCONST_H_
 
 #include "json/json_key.h"
 
@@ -46,4 +46,4 @@ struct DmxLedParamsConst {
 };
 } // namespace json
 
-#endif // JSON_DMXLEDPARAMSCONST_H_
+#endif // LIB_DMXLED_INCLUDE_JSON_DMXLEDPARAMSCONST_H_

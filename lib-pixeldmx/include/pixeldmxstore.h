@@ -1,7 +1,7 @@
 /**
  * @file pixeldmxstore.h
  */
-/* Copyright (C) 2018-2025 by Arjan van Vught mailto:info@gd32-dmx.org
+/* Copyright (C) 2018-2026 by Arjan van Vught mailto:info@gd32-dmx.org
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -22,45 +22,38 @@
  * THE SOFTWARE.
  */
 
-#ifndef PIXELDMXSTORE_H_
-#define PIXELDMXSTORE_H_
+#ifndef LIB_PIXELDMX_INCLUDE_PIXELDMXSTORE_H_
+#define LIB_PIXELDMX_INCLUDE_PIXELDMXSTORE_H_
 
 #include <cstdint>
 
 #include "configstore.h"
 #include "configurationstore.h"
 
-namespace dmxled_store
-{
-inline void SaveType(uint8_t type)
-{
+namespace dmxled_store {
+inline void SaveType(uint8_t type) {
     ConfigStore::Instance().DmxLedUpdate(&common::store::DmxLed::type, type);
 }
 
-inline void SaveCount(uint16_t count)
-{
+inline void SaveCount(uint16_t count) {
     ConfigStore::Instance().DmxLedUpdate(&common::store::DmxLed::count, count);
 }
 
-inline void SaveGroupingCount(uint16_t grouping_count)
-{
+inline void SaveGroupingCount(uint16_t grouping_count) {
     ConfigStore::Instance().DmxLedUpdate(&common::store::DmxLed::grouping_count, grouping_count);
 }
 
-inline void SaveMap(uint8_t map)
-{
+inline void SaveMap(uint8_t map) {
     ConfigStore::Instance().DmxLedUpdate(&common::store::DmxLed::map, map);
 }
 
-inline void SaveTestPattern(uint8_t test_pattern)
-{
+inline void SaveTestPattern(uint8_t test_pattern) {
     ConfigStore::Instance().DmxLedUpdate(&common::store::DmxLed::test_pattern, test_pattern);
 }
 
-inline void SaveDmxStartAddress(uint16_t dmx_start_address)
-{
+inline void SaveDmxStartAddress(uint16_t dmx_start_address) {
     ConfigStore::Instance().DmxLedUpdate(&common::store::DmxLed::dmx_start_address, dmx_start_address);
 }
 } // namespace dmxled_store
 
-#endif // PIXELDMXSTORE_H_
+#endif // LIB_PIXELDMX_INCLUDE_PIXELDMXSTORE_H_

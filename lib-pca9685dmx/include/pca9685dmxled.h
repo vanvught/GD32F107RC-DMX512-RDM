@@ -23,8 +23,8 @@
  * THE SOFTWARE.
  */
 
-#ifndef PCA9685DMXLED_H_
-#define PCA9685DMXLED_H_
+#ifndef LIB_PCA9685DMX_INCLUDE_PCA9685DMXLED_H_
+#define LIB_PCA9685DMX_INCLUDE_PCA9685DMXLED_H_
 
 #include <cstdint>
 
@@ -77,4 +77,4 @@ class PCA9685DmxLed final : public PCA9685DmxSet {
     PCA9685PWMLed** pwm_led_;
 };
 
-#endif // PCA9685DMXLED_H_
+#endif // LIB_PCA9685DMX_INCLUDE_PCA9685DMXLED_H_

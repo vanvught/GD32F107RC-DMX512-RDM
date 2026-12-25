@@ -45,7 +45,7 @@
 #include "is_config_mode.h"
 #include "common/utils/utils_flags.h"
 #include "configurationstore.h"
-#if !defined(NO_EMAC)
+#ifndef NO_EMAC
 #include "network.h"
 #include "remoteconfig.h"
 #endif // NO_EMAC

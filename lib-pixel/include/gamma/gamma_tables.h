@@ -23,8 +23,8 @@
  * THE SOFTWARE.
  */
 
-#ifndef GAMMA_GAMMA_TABLES_H_
-#define GAMMA_GAMMA_TABLES_H_
+#ifndef LIB_PIXEL_INCLUDE_GAMMA_GAMMA_TABLES_H_
+#define LIB_PIXEL_INCLUDE_GAMMA_GAMMA_TABLES_H_
 
 #include <cstdint>
 
@@ -136,4 +136,4 @@ inline uint8_t GetValue(const uint8_t* table)
 
 } // namespace gamma
 
-#endif // GAMMA_GAMMA_TABLES_H_
+#endif // LIB_PIXEL_INCLUDE_GAMMA_GAMMA_TABLES_H_

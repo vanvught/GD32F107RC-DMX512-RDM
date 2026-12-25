@@ -212,7 +212,7 @@ void PixelDmxParams::Set() {
     }
 #endif // defined(DMXNODE_TYPE_ARTNET) || defined(DMXNODE_TYPE_E131)
 
-    if constexpr (kDebugPixelDmxEnabled) {
+    if constexpr (pixeldmx::kDebugEnabled) {
         pixel_dmx_configuration.Print();
         Dump();
 #if defined(DMXNODE_TYPE_ARTNET) || defined(DMXNODE_TYPE_E131)
@@ -243,7 +243,7 @@ void PixelDmxParams::Set() {
 }
 
 void PixelDmxParams::Dump() {
-    if constexpr (kDebugPixelDmxEnabled) {
+    if constexpr (pixeldmx::kDebugEnabled) {
         static const auto kMaxStartUniverses = std::min(kConfigMaxPorts, common::store::dmxled::kMaxUniverses);
 
         printf("%s::%s \'%s\':\n", __FILE__, __FUNCTION__, json::DmxLedParamsConst::kFileName);

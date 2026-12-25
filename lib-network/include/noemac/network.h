@@ -23,8 +23,8 @@
  * THE SOFTWARE.
  */
 
-#ifndef NOEMAC_NETWORK_H_
-#define NOEMAC_NETWORK_H_
+#ifndef LIB_NETWORK_INCLUDE_NOEMAC_NETWORK_H_
+#define LIB_NETWORK_INCLUDE_NOEMAC_NETWORK_H_
 
 #ifndef NO_EMAC
 #error
@@ -54,4 +54,4 @@ class Network {
     static inline Network* s_this;
 };
 
-#endif // NOEMAC_NETWORK_H_
+#endif // LIB_NETWORK_INCLUDE_NOEMAC_NETWORK_H_

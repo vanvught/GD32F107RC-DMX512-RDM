@@ -28,11 +28,11 @@
 #include <cassert>
 
 #include "pca9685dmxled.h"
-#include "firmware/debug/debug_debug.h"
 #include "pca9685.h"
+#include "debug.h"
 
 PCA9685DmxLed::PCA9685DmxLed(const pca9685dmx::Configuration& configuration) {
-    DEBUG_ENTRY();
+    PCA9685DMX_DEBUG_ENTRY();
 
     use8_bit_ = configuration.use8bit;
     channel_count_ = configuration.channel_count;
@@ -46,11 +46,11 @@ PCA9685DmxLed::PCA9685DmxLed(const pca9685dmx::Configuration& configuration) {
         dmx_footprint_ = 2 * channel_count_;
     }
 
-    DEBUG_PRINTF("use8_bit_=%c, channel_count_=%u, dmx_footprint_=%u", use8_bit_ ? 'Y' : 'N', channel_count_, dmx_footprint_);
+    PCA9685DMX_DEBUG_PRINTF("use8_bit_=%c, channel_count_=%u, dmx_footprint_=%u", use8_bit_ ? 'Y' : 'N', channel_count_, dmx_footprint_);
 
     board_instances_ = static_cast<uint8_t>((channel_count_ + (pca9685::kPwmChannels - 1)) / pca9685::kPwmChannels);
 
-    DEBUG_PRINTF("board_instances_=%u", board_instances_);
+    PCA9685DMX_DEBUG_PRINTF("board_instances_=%u", board_instances_);
 
     dmx_start_address_ = configuration.dmx_start_address;
 
@@ -67,18 +67,19 @@ PCA9685DmxLed::PCA9685DmxLed(const pca9685dmx::Configuration& configuration) {
         pwm_led_[i]->SetOutDriver(configuration.led.output);
         pwm_led_[i]->SetFrequency(configuration.led.led_pwm_frequency);
         pwm_led_[i]->SetFullOff(CHANNEL(16), true);
-#ifndef NDEBUG
-        printf("Instance %d [%X]\n", i, configuration.address + i);
-        pwmled_[i]->Dump();
-        puts("");
-#endif // NDEBUG
+
+        if constexpr (pca9685dmx::kDebugEnabled) {
+            printf("Instance %d [%X]\n", i, configuration.address + i);
+            pwm_led_[i]->Dump();
+            puts("");
+        }
     }
 
-    DEBUG_EXIT();
+    PCA9685DMX_DEBUG_EXIT();
 }
 
 PCA9685DmxLed::~PCA9685DmxLed() {
-    DEBUG_ENTRY();
+    PCA9685DMX_DEBUG_ENTRY();
 
     for (uint32_t i = 0; i < board_instances_; i++) {
         delete pwm_led_[i];
@@ -88,17 +89,17 @@ PCA9685DmxLed::~PCA9685DmxLed() {
     delete[] pwm_led_;
     pwm_led_ = nullptr;
 
-    DEBUG_EXIT();
+    PCA9685DMX_DEBUG_EXIT();
 }
 
 void PCA9685DmxLed::Stop([[maybe_unused]] uint32_t port_index) {
-    DEBUG_ENTRY();
+    PCA9685DMX_DEBUG_ENTRY();
 
     for (uint32_t j = 0; j < board_instances_; j++) {
         pwm_led_[j]->SetFullOff(CHANNEL(16), true);
     }
 
-    DEBUG_EXIT();
+    PCA9685DMX_DEBUG_EXIT();
 }
 
 void PCA9685DmxLed::SetDataImpl([[maybe_unused]] uint32_t port_index, const uint8_t* dmx_data, uint32_t length) {
@@ -120,9 +121,9 @@ void PCA9685DmxLed::SetDataImpl([[maybe_unused]] uint32_t port_index, const uint
                 if (*current_data != *previous_data) {
                     *previous_data = *current_data;
                     const auto kValue = *current_data;
-#ifndef NDEBUG
-                    printf("pwmled_[%u]->SetDmx(CHANNEL(%u), %u)\n", j, i, static_cast<uint32_t>(kValue));
-#endif // NDEBUG
+                    if constexpr (pca9685dmx::kDebugEnabled) {
+                        printf("pwm_led_[%u]->Set(CHANNEL(%u), %u)\n", j, i, static_cast<uint32_t>(kValue));
+                    }
                     pwm_led_[j]->Set(i, kValue);
                 }
                 current_data++;
@@ -145,9 +146,9 @@ void PCA9685DmxLed::SetDataImpl([[maybe_unused]] uint32_t port_index, const uint
                     *previous_data = *current_data;
                     const auto* data = reinterpret_cast<const uint8_t*>(current_data);
                     const auto kValue = static_cast<uint16_t>((static_cast<uint32_t>(data[0]) << 4) | static_cast<uint32_t>(data[1]));
-#ifndef NDEBUG
-                    printf("pwmled_[%u]->SetDmx(CHANNEL(%u), %u)\n", j, i, static_cast<uint32_t>(kValue));
-#endif // NDEBUG
+                    if constexpr (pca9685dmx::kDebugEnabled) {
+                        printf("pwmled_[%u]->Set(CHANNEL(%u), %u)\n", j, i, static_cast<uint32_t>(kValue));
+                    }
                     pwm_led_[j]->Set(i, kValue);
                 }
                 current_data++;

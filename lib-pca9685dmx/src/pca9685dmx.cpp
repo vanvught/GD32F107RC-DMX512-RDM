@@ -30,11 +30,11 @@
 #include "pca9685dmxled.h"
 #include "pca9685dmxservo.h"
 #include "pca9685dmxset.h"
-#include "firmware/debug/debug_debug.h"
+#include "debug.h"
 #include "pca9685pwmled.h"
 
 Pca9685Dmx::Pca9685Dmx() {
-    DEBUG_EXIT();
+    PCA9685DMX_DEBUG_EXIT();
     assert(s_this == nullptr);
     s_this = this;
 
@@ -51,14 +51,14 @@ Pca9685Dmx::Pca9685Dmx() {
     configuration_.servo.left_us = pca9685::servo::kLeftDefaultUs;
     configuration_.servo.right_us = pca9685::servo::kRightDefaultUs;
 
-    DEBUG_EXIT();
+    PCA9685DMX_DEBUG_EXIT();
 }
 
 Pca9685Dmx::~Pca9685Dmx() {
-    DEBUG_ENTRY();
+    PCA9685DMX_DEBUG_ENTRY();
 
     if (dmx_set_ == nullptr) {
-        DEBUG_EXIT();
+        PCA9685DMX_DEBUG_EXIT();
         return;
     }
 
@@ -66,11 +66,11 @@ Pca9685Dmx::~Pca9685Dmx() {
     delete dmx_set_;
     dmx_set_ = nullptr;
 
-    DEBUG_EXIT();
+    PCA9685DMX_DEBUG_EXIT();
 }
 
 void Pca9685Dmx::Start() {
-    DEBUG_EXIT();
+    PCA9685DMX_DEBUG_EXIT();
 
     assert(m_pPCA9685DmxSet == nullptr);
 
@@ -87,5 +87,5 @@ void Pca9685Dmx::Start() {
     assert(m_pPCA9685DmxSet != nullptr);
     dmx_set_->Start(0);
 
-    DEBUG_EXIT();
+    PCA9685DMX_DEBUG_EXIT();
 }

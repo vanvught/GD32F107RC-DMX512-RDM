@@ -25,8 +25,8 @@
  * Based on https://learn.adafruit.com/multi-tasking-the-arduino-part-3?view=all
  */
 
-#ifndef PIXELPATTERNS_H_
-#define PIXELPATTERNS_H_
+#ifndef LIB_PIXEL_INCLUDE_PIXELPATTERNS_H_
+#define LIB_PIXEL_INCLUDE_PIXELPATTERNS_H_
 
 #include <cstdint>
 #include <algorithm>
@@ -305,4 +305,4 @@ class PixelPatterns {
     static inline PortConfig s_port_config[pixelpatterns::kMaxPorts];
 };
 
-#endif // PIXELPATTERNS_H_
+#endif // LIB_PIXEL_INCLUDE_PIXELPATTERNS_H_

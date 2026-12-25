@@ -23,8 +23,8 @@
  * THE SOFTWARE.
  */
 
-#ifndef PIXELCONFIGURATION_H_
-#define PIXELCONFIGURATION_H_
+#ifndef LIB_PIXEL_INCLUDE_PIXELCONFIGURATION_H_
+#define LIB_PIXEL_INCLUDE_PIXELCONFIGURATION_H_
 
 #include <cstdint>
 #include <cstdio>
@@ -266,4 +266,4 @@ class PixelConfiguration {
     static inline PixelConfiguration* s_this{nullptr};
 };
 
-#endif // PIXELCONFIGURATION_H_
+#endif // LIB_PIXEL_INCLUDE_PIXELCONFIGURATION_H_

@@ -23,8 +23,8 @@
  * THE SOFTWARE.
  */
 
-#ifndef PCA9685_H_
-#define PCA9685_H_
+#ifndef LIB_PCA9685_INCLUDE_PCA9685_H_
+#define LIB_PCA9685_INCLUDE_PCA9685_H_
 
 #include <cstdint>
 
@@ -103,4 +103,4 @@ class PCA9685 {
     uint8_t address_;
 };
 
-#endif // PCA9685_H_
+#endif // LIB_PCA9685_INCLUDE_PCA9685_H_

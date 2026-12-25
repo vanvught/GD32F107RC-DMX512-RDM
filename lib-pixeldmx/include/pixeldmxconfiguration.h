@@ -22,15 +22,9 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
  * THE SOFTWARE.
  */
-/**
- * Static Local Variables:
- * Since C++11, the initialization of function-local static variables, is guaranteed to be thread-safe.
- * This means that even if multiple threads attempt to access Get() simultaneously,
- * the C++ runtime ensures that the instance is initialized only once.
- */
 
-#ifndef PIXELDMXCONFIGURATION_H_
-#define PIXELDMXCONFIGURATION_H_
+#ifndef LIB_PIXELDMX_INCLUDE_PIXELDMXCONFIGURATION_H_
+#define LIB_PIXELDMX_INCLUDE_PIXELDMXCONFIGURATION_H_
 
 #include <cstdint>
 #include <cstdio>
@@ -170,4 +164,4 @@ class PixelDmxConfiguration : public PixelConfiguration {
     static inline PixelDmxConfiguration* s_this;
 };
 
-#endif // PIXELDMXCONFIGURATION_H_
+#endif // LIB_PIXELDMX_INCLUDE_PIXELDMXCONFIGURATION_H_

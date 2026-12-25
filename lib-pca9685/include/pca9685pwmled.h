@@ -23,8 +23,8 @@
  * THE SOFTWARE.
  */
 
-#ifndef PCA9685PWMLED_H_
-#define PCA9685PWMLED_H_
+#ifndef LIB_PCA9685_INCLUDE_PCA9685PWMLED_H_
+#define LIB_PCA9685_INCLUDE_PCA9685PWMLED_H_
 
 #include <cstdint>
 
@@ -74,4 +74,4 @@ class PCA9685PWMLed : public PCA9685
     }
 };
 
-#endif  // PCA9685PWMLED_H_
+#endif // LIB_PCA9685_INCLUDE_PCA9685PWMLED_H_

@@ -22,8 +22,8 @@
  * THE SOFTWARE.
  */
 
-#ifndef PIXELTESTPATTERN_H_
-#define PIXELTESTPATTERN_H_
+#ifndef LIB_PIXEL_INCLUDE_PIXELTESTPATTERN_H_
+#define LIB_PIXEL_INCLUDE_PIXELTESTPATTERN_H_
 
 #include <cstdint>
 #include <cassert>
@@ -107,4 +107,4 @@ class PixelTestPattern final : PixelPatterns {
     static inline PixelTestPattern* s_this;
 };
 
-#endif // PIXELTESTPATTERN_H_
+#endif // LIB_PIXEL_INCLUDE_PIXELTESTPATTERN_H_

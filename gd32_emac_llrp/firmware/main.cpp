@@ -23,7 +23,7 @@
  * THE SOFTWARE.
  */
 
-#if !defined(NODE_RDMNET_LLRP_ONLY)
+#ifndef NODE_RDMNET_LLRP_ONLY
 #error
 #endif // NODE_RDMNET_LLRP_ONLY
 

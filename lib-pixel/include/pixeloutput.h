@@ -22,8 +22,8 @@
  * THE SOFTWARE.
  */
 
-#ifndef PIXELOUTPUT_H_
-#define PIXELOUTPUT_H_
+#ifndef LIB_PIXEL_INCLUDE_PIXELOUTPUT_H_
+#define LIB_PIXEL_INCLUDE_PIXELOUTPUT_H_
 
 #include <cstdint>
 
@@ -76,4 +76,4 @@ class PixelOutput {
 
 using PixelOutputType = PixelOutput;
 
-#endif // PIXELOUTPUT_H_
+#endif // LIB_PIXEL_INCLUDE_PIXELOUTPUT_H_

@@ -32,6 +32,7 @@
 #include "json/json_parser.h"
 #include "common/utils/utils_flags.h"
 #include "configstore.h"
+#include "../debug.h"
 
 using common::store::dmxpwm::Flags;
 
@@ -51,21 +52,21 @@ void Pca9685DmxParams::Store(std::string_view buffer) {
 }
 
 void Pca9685DmxParams::Set() {
-#ifndef NDEBUG
     Dump();
-#endif // NDEBUG
 }
 
 void Pca9685DmxParams::Dump() {
-    printf("%s::%s \'%s\':\n", __FILE__, __FUNCTION__, json::Pca9685DmxParamsConst::kFileName);
-    // Led
-    printf(" %s=%d Hz\n", Pca9685DmxParamsConst::kLedPwmFrequency.name, store_dmxpwm.led_pwm_frequency);
-    printf(" %s=%u\n", Pca9685DmxParamsConst::kUse8Bit.name, common::IsFlagSet(store_dmxpwm.flags, Flags::Flag::kUse8Bit));
-    printf(" %s=%u\n", Pca9685DmxParamsConst::kLedOutputInvert.name, common::IsFlagSet(store_dmxpwm.flags, Flags::Flag::kLedOutputInvert));
-    printf(" %s=%u\n", Pca9685DmxParamsConst::kLedOutputOpendrain.name, common::IsFlagSet(store_dmxpwm.flags, Flags::Flag::kLedOutputOpendrain));
-    // Servo
-    printf(" %s=%d\n", Pca9685DmxParamsConst::kServoLeftUs.name, store_dmxpwm.servo_left_us);
-    printf(" %s=%d\n", Pca9685DmxParamsConst::kServoCenterUs.name, store_dmxpwm.servo_center_us);
-    printf(" %s=%d\n", Pca9685DmxParamsConst::kServoRightUs.name, store_dmxpwm.servo_right_us);
+    if constexpr (pca9685dmx::kDebugEnabled) {
+        printf("%s::%s \'%s\':\n", __FILE__, __FUNCTION__, json::Pca9685DmxParamsConst::kFileName);
+        // Led
+        printf(" %s=%d Hz\n", Pca9685DmxParamsConst::kLedPwmFrequency.name, store_dmxpwm.led_pwm_frequency);
+        printf(" %s=%u\n", Pca9685DmxParamsConst::kUse8Bit.name, common::IsFlagSet(store_dmxpwm.flags, Flags::Flag::kUse8Bit));
+        printf(" %s=%u\n", Pca9685DmxParamsConst::kLedOutputInvert.name, common::IsFlagSet(store_dmxpwm.flags, Flags::Flag::kLedOutputInvert));
+        printf(" %s=%u\n", Pca9685DmxParamsConst::kLedOutputOpendrain.name, common::IsFlagSet(store_dmxpwm.flags, Flags::Flag::kLedOutputOpendrain));
+        // Servo
+        printf(" %s=%d\n", Pca9685DmxParamsConst::kServoLeftUs.name, store_dmxpwm.servo_left_us);
+        printf(" %s=%d\n", Pca9685DmxParamsConst::kServoCenterUs.name, store_dmxpwm.servo_center_us);
+        printf(" %s=%d\n", Pca9685DmxParamsConst::kServoRightUs.name, store_dmxpwm.servo_right_us);
+    }
 }
 } // namespace json

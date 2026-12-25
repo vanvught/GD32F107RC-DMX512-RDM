@@ -23,8 +23,8 @@
  * THE SOFTWARE.
  */
 
-#ifndef PCA9685DMX_H_
-#define PCA9685DMX_H_
+#ifndef LIB_PCA9685DMX_INCLUDE_PCA9685DMX_H_
+#define LIB_PCA9685DMX_INCLUDE_PCA9685DMX_H_
 
 #include <cstdint>
 #include <cassert>
@@ -174,4 +174,4 @@ class Pca9685Dmx {
     static inline Pca9685Dmx* s_this;
 };
 
-#endif // PCA9685DMX_H_
+#endif // LIB_PCA9685DMX_INCLUDE_PCA9685DMX_H_

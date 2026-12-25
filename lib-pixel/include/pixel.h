@@ -22,8 +22,8 @@
  * THE SOFTWARE.
  */
 
-#ifndef PIXEL_H_
-#define PIXEL_H_
+#ifndef LIB_PIXEL_INCLUDE_PIXEL_H_
+#define LIB_PIXEL_INCLUDE_PIXEL_H_
 
 #pragma GCC push_options
 #pragma GCC optimize("O3")
@@ -135,4 +135,4 @@ inline void Update() {
 
 #pragma GCC pop_options
 
-#endif // PIXEL_H_
+#endif // LIB_PIXEL_INCLUDE_PIXEL_H_

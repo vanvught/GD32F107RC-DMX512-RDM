@@ -23,12 +23,13 @@
  * THE SOFTWARE.
  */
 
-#ifndef PIXELDMXPARAMSRDM_H_
-#define PIXELDMXPARAMSRDM_H_
+#ifndef LIB_PIXELDMX_INCLUDE_PIXELDMXPARAMSRDM_H_
+#define LIB_PIXELDMX_INCLUDE_PIXELDMXPARAMSRDM_H_
 
 #include <cstdint>
 #include <cstdio>
 
+#include "pixeltype.h"
 #include "rdm_slotinfo.h"
 #include "dmxnodeoutputrdmpixel.h"
 #include "firmware/debug/debug_debug.h"
@@ -84,4 +85,4 @@ class PixelDmxParamsRdm final : public DmxNodeOutputRdmPixel {
     uint8_t data_{0};
 };
 
-#endif // PIXELDMXPARAMSRDM_H_
+#endif // LIB_PIXELDMX_INCLUDE_PIXELDMXPARAMSRDM_H_

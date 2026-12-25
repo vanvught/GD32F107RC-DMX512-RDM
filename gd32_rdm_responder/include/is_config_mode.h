@@ -39,4 +39,4 @@ bool IsConfigMode()
     return kIsConfigMode;
 }
 
-#endif  // IS_CONFIG_MODE_H_
+#endif // IS_CONFIG_MODE_H_

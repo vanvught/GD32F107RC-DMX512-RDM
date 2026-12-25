@@ -23,8 +23,8 @@
  * THE SOFTWARE.
  */
 
-#ifndef PCA9685DMXSET_H_
-#define PCA9685DMXSET_H_
+#ifndef LIB_PCA9685DMX_INCLUDE_PCA9685DMXSET_H_
+#define LIB_PCA9685DMX_INCLUDE_PCA9685DMXSET_H_
 
 #include <cstdint>
 
@@ -67,4 +67,4 @@ class PCA9685DmxSet {
     virtual void SetDataImpl(uint32_t port_index, const uint8_t* data, uint32_t length) = 0;
 };
 
-#endif // PCA9685DMXSET_H_
+#endif // LIB_PCA9685DMX_INCLUDE_PCA9685DMXSET_H_

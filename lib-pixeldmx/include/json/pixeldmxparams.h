@@ -23,8 +23,8 @@
  * THE SOFTWARE.
  */
 
-#ifndef JSON_PIXELDMXPARAMS_H_
-#define JSON_PIXELDMXPARAMS_H_
+#ifndef LIB_PIXELDMX_INCLUDE_JSON_PIXELDMXPARAMS_H_
+#define LIB_PIXELDMX_INCLUDE_JSON_PIXELDMXPARAMS_H_
 
 #include "configurationstore.h"
 #include "json/json_key.h"
@@ -121,4 +121,4 @@ class PixelDmxParams : public JsonParamsBase<PixelDmxParams> {
 };
 } // namespace json
 
-#endif // JSON_PIXELDMXPARAMS_H_
+#endif // LIB_PIXELDMX_INCLUDE_JSON_PIXELDMXPARAMS_H_

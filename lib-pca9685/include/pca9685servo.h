@@ -23,8 +23,8 @@
  * THE SOFTWARE.
  */
 
-#ifndef PCA9685SERVO_H_
-#define PCA9685SERVO_H_
+#ifndef LIB_PCA9685_INCLUDE_PCA9685SERVO_H_
+#define LIB_PCA9685_INCLUDE_PCA9685SERVO_H_
 
 #include <cstdint>
 
@@ -161,4 +161,4 @@ class PCA9685Servo : public PCA9685
     uint16_t center_count_;
 };
 
-#endif  // PCA9685SERVO_H_
+#endif // LIB_PCA9685_INCLUDE_PCA9685SERVO_H_

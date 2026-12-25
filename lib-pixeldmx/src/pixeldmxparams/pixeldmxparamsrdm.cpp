@@ -60,7 +60,7 @@ void PixelDmxParamsRdm::SetDataImpl([[maybe_unused]] uint32_t port_index, const 
     } else {
         if ((data[kLastIndex] == 0xFF) && (data_ == 0x00)) {
             DEBUG_PUTS("Program");
-            data_ = 0xFF;
+            data_ = UINT8_MAX;
 
             auto slot_data = data[static_cast<uint32_t>(pixeldmx::paramsdmx::SlotsInfo::TYPE)];
             uint8_t undefined = std::to_underlying(pixel::LedType::kUndefined);
