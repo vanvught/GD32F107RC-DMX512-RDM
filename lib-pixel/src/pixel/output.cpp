@@ -29,6 +29,7 @@
 #endif // defined(__GNUC__) && !defined(__clang__)
 
 #include <cstdint>
+#include <utility>
 #include <cassert>
 
 #include "pixeloutput.h"
@@ -122,7 +123,7 @@ void PixelOutput::SetPixel(uint32_t pixel_index, uint8_t red, uint8_t green, uin
     }
 
     assert(0);
-    __builtin_unreachable();
+    std::unreachable();
 }
 
 void PixelOutput::SetPixel(uint32_t pixel_index, uint8_t red, uint8_t green, uint8_t blue, uint8_t white) {

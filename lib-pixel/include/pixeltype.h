@@ -29,6 +29,7 @@
 #include <cstring>
 #include <type_traits>
 #include <cassert>
+#include <utility>
 #include <string_view>
 
 #include "common/utils/utils_string.h"
@@ -265,8 +266,7 @@ inline float ConvertTxH(uint8_t code) {
             break;
     }
 
-    assert(0);
-    __builtin_unreachable();
+    std::unreachable();
 }
 
 inline uint8_t ConvertTxH(float tx_h) {

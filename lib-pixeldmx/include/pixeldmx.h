@@ -218,7 +218,7 @@ class PixelDmx final : public PixelDmxConfiguration {
                     break;
                 default:
                     assert(0);
-                    __builtin_unreachable();
+                    std::unreachable();
                     break;
             }
         } else {
@@ -334,7 +334,7 @@ class PixelDmx final : public PixelDmxConfiguration {
                 slot_info.category = rdm::slotinfo::SlotDefinition::kSdColorAddWhite;
                 break;
             default:
-                __builtin_unreachable();
+                std::unreachable();
                 break;
         }
 
