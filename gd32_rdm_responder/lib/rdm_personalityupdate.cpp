@@ -1,8 +1,8 @@
 /**
- * @file personalityupdate.cpp
+ * @file rdm_personalityupdate.cpp
  *
  */
-/* Copyright (C) 2021-2025 by Arjan van Vught mailto:info@gd32-dmx.org
+/* Copyright (C) 2021-2026 by Arjan van Vught mailto:info@gd32-dmx.org
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -33,10 +33,10 @@
 #include "pixelpatterns.h"
 #include "displayudf.h"
 #include "firmware/pixeldmx/show.h"
-#include "firmware/debug/debug_debug.h"
+#include "rdm_debug.h"
 
 void rdm::Responder::PersonalityUpdate(uint32_t personality) {
-    DEBUG_PRINTF("personality=%u", static_cast<unsigned>(personality));
+    RDM_DEBUG_PRINTF("personality=%u", static_cast<unsigned>(personality));
 
 #ifdef CONFIG_RDM_MANUFACTURER_PIDS_SET
     assert(personality != 0);

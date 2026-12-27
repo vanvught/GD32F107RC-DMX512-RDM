@@ -1,8 +1,8 @@
 /**
- * @file rdmnetconst.h
+ * @file rdm_dmxstartaddressupdate.cpp
  *
  */
-/* Copyright (C) 2020-2026 by Arjan van Vught mailto:info@gd32-dmx.org
+/* Copyright (C) 2021-2026 by Arjan van Vught mailto:info@gd32-dmx.org
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,13 +23,11 @@
  * THE SOFTWARE.
  */
 
-#ifndef LIB_RDM_INCLUDE_RDMNETCONST_H_
-#define LIB_RDM_INCLUDE_RDMNETCONST_H_
+#include <cstdint>
 
-struct RDMNetConst {
-	static const char kMsgConfig[];
-	static const char kMsgStart[];
-	static const char kMsgStarted[];
-};
+#include "rdm_responder.h"
+#include "displayudf.h"
 
-#endif // LIB_RDM_INCLUDE_RDMNETCONST_H_
+void rdm::Responder::DmxStartAddressUpdate([[maybe_unused]] uint16_t dmx_start_address) {
+    DisplayUdf::Get()->Show();
+}

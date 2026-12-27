@@ -1,5 +1,5 @@
 /**
- * @file pca9685_debug.h
+ * @file debug.h
  *
  */
 /* Copyright (C) 2026 by Arjan van Vught mailto:info@gd32-dmx.org

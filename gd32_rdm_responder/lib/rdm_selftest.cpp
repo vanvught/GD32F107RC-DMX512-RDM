@@ -32,31 +32,23 @@
 #include "displayudf.h"
 #include "rdm_responder.h"
 
-namespace rdm::selftest
-{
-
-uint8_t Get()
-{
+namespace rdm::selftest {
+uint8_t Get() {
     return static_cast<uint8_t>(PixelTestPattern::Get()->GetPattern());
 }
 
-bool Set(uint8_t self_test)
-{
+bool Set(uint8_t self_test) {
     const auto kIsSet = PixelTestPattern::Get()->SetPattern(static_cast<pixelpatterns::Pattern>(self_test));
 
-    if (!kIsSet)
-    {
+    if (!kIsSet) {
         return false;
     }
 
-    if (static_cast<pixelpatterns::Pattern>(self_test) != pixelpatterns::Pattern::kNone)
-    {
+    if (static_cast<pixelpatterns::Pattern>(self_test) != pixelpatterns::Pattern::kNone) {
         rdm::Responder::Get()->DmxDisableOutput(true);
         Display::Get()->ClearLine(6);
         Display::Get()->Printf(6, "%s:%u", PixelPatterns::GetName(static_cast<pixelpatterns::Pattern>(self_test)), self_test);
-    }
-    else
-    {
+    } else {
         rdm::Responder::Get()->DmxDisableOutput(false);
         DisplayUdf::Get()->Show();
     }
@@ -64,11 +56,9 @@ bool Set(uint8_t self_test)
     return true;
 }
 
-const char* GetDescription(uint8_t selftest, uint32_t& length)
-{
+const char* GetDescription(uint8_t selftest, uint32_t& length) {
     const auto* text = PixelPatterns::GetName(static_cast<pixelpatterns::Pattern>(selftest));
-    if (text == nullptr)
-    {
+    if (text == nullptr) {
         length = 0;
         return nullptr;
     }
@@ -76,5 +66,4 @@ const char* GetDescription(uint8_t selftest, uint32_t& length)
     length = strlen(text);
     return text;
 }
-
 } // namespace rdm::selftest

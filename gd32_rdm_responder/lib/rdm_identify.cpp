@@ -1,8 +1,8 @@
 /**
- * @file rdmidentify.cpp
+ * @file rdm_identify.cpp
  *
  */
-/* Copyright (C) 2021-2025 by Arjan van Vught mailto:info@gd32-dmx.org
+/* Copyright (C) 2021-2026 by Arjan van Vught mailto:info@gd32-dmx.org
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -26,15 +26,17 @@
 #include "rdm_identify.h"
 #include "rdm_responder.h"
 #include "pixeltestpattern.h"
+#include "rdm_debug.h"
 
-#include "firmware/debug/debug_debug.h"
+namespace rdm::identify {
+namespace {
+bool s_is_on;
+pixelpatterns::Pattern s_pattern;
+} // namespace
 
-static bool s_is_on = false;
-static pixelpatterns::Pattern s_pattern;
-
-void rdm::Identify::On(Mode mode) {
-    DEBUG_ENTRY();
-    DEBUG_PRINTF("Mode=%u, s_is_on=%s", static_cast<unsigned>(mode), s_is_on ? "true" : "false");
+void On(Mode mode) {
+    RDM_DEBUG_ENTRY();
+    RDM_DEBUG_PRINTF("Mode=%u, s_is_on=%s", static_cast<unsigned>(mode), s_is_on ? "true" : "false");
 
     if ((mode == Mode::kLoud) && (!s_is_on)) {
         s_is_on = true;
@@ -43,12 +45,12 @@ void rdm::Identify::On(Mode mode) {
         rdm::Responder::Get()->DmxDisableOutput(true);
     }
 
-    DEBUG_EXIT();
+    RDM_DEBUG_EXIT();
 }
 
-void rdm::Identify::Off([[maybe_unused]] Mode mode) {
-    DEBUG_ENTRY();
-    DEBUG_PRINTF("Mode=%u, s_is_on=%s", static_cast<unsigned>(mode), s_is_on ? "true" : "false");
+void Off([[maybe_unused]] Mode mode) {
+    RDM_DEBUG_ENTRY();
+    RDM_DEBUG_PRINTF("Mode=%u, s_is_on=%s", static_cast<unsigned>(mode), s_is_on ? "true" : "false");
 
     if (s_is_on) {
         s_is_on = false;
@@ -56,5 +58,6 @@ void rdm::Identify::Off([[maybe_unused]] Mode mode) {
         rdm::Responder::Get()->DmxDisableOutput(pixelpatterns::Pattern::kNone != s_pattern);
     }
 
-    DEBUG_EXIT();
+    RDM_DEBUG_EXIT();
 }
+} // namespace rdm::identify

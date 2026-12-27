@@ -1,5 +1,5 @@
 /**
- * @file display.cpp
+ * @file pixeldmx_paramsdmx_display.cpp
  *
  */
 /* Copyright (C) 2021-2026 by Arjan van Vught mailto:info@gd32-dmx.org
@@ -30,35 +30,28 @@
 #include "pixeldmxparamsrdm.h"
 #include "displayudf.h"
 
-namespace pixeldmx::paramsdmx
-{
-static constexpr auto kLastIndex = pixeldmx::paramsdmx::kDmxFootprint - 1U;
-static bool s_is_programmed;
+namespace pixeldmx::paramsdmx {
+namespace {
+constexpr auto kLastIndex = pixeldmx::paramsdmx::kDmxFootprint - 1U;
+bool s_is_programmed;
+} // namespace
 
-void Display(const uint8_t data[kDmxFootprint])
-{
-    if (data[static_cast<uint32_t>(pixeldmx::paramsdmx::SlotsInfo::TEST_PATTERN)] == 0x00)
-    {
+void Display(const uint8_t data[kDmxFootprint]) {
+    if (data[static_cast<uint32_t>(pixeldmx::paramsdmx::SlotsInfo::TEST_PATTERN)] == 0x00) {
         DisplayUdf::Get()->ClearLine(6);
-    }
-    else
-    {
+    } else {
         DisplayUdf::Get()->Printf(6, "%-20s", PixelPatterns::GetName(static_cast<pixelpatterns::Pattern>(data[static_cast<uint32_t>(pixeldmx::paramsdmx::SlotsInfo::TEST_PATTERN)])));
     }
 
     DisplayUdf::Get()->Printf(7, "%-8s %-2d G%-2d %-5s", pixel::GetTypeName(static_cast<pixel::LedType>(data[static_cast<uint32_t>(pixeldmx::paramsdmx::SlotsInfo::TYPE)])), data[static_cast<uint32_t>(pixeldmx::paramsdmx::SlotsInfo::COUNT)],
                               data[static_cast<uint32_t>(pixeldmx::paramsdmx::SlotsInfo::GROUPING_COUNT)], pixel::GetMapName(static_cast<pixel::LedMap>(data[static_cast<uint32_t>(pixeldmx::paramsdmx::SlotsInfo::MAP)])));
 
-    if (data[kLastIndex] == 0xFF)
-    {
-        if (!s_is_programmed)
-        {
+    if (data[kLastIndex] == UINT8_MAX) {
+        if (!s_is_programmed) {
             s_is_programmed = true;
             DisplayUdf::Get()->TextStatus("Programmed");
         }
-    }
-    else
-    {
+    } else {
         s_is_programmed = false;
         DisplayUdf::Get()->ClearLine(8);
     }

@@ -1,8 +1,8 @@
 /**
- * @file rdmnetconst.cpp
+ * @file rdm_slotinfo.cpp
  *
  */
-/* Copyright (C) 2022 by Arjan van Vught mailto:info@orangepi-dmx.nl
+/* Copyright (C) 2021-2026 by Arjan van Vught mailto:info@gd32-dmx.org
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -23,8 +23,39 @@
  * THE SOFTWARE.
  */
 
-#include "rdmnetconst.h"
+#include <cstdint>
+#include <string_view>
 
-const char RDMNetConst::kMsgConfig[] = "Configuring RDMNet";
-const char RDMNetConst::kMsgStart[] = "Starting RDMNet";
-const char RDMNetConst::kMsgStarted[] = "RDMNet started";
+#include "rdm_slotinfo.h"
+#include "pixeldmxparamsrdm.h"
+
+using pixeldmx::paramsdmx::SlotsInfo;
+
+namespace rdm::slotinfo {
+std::string_view GetCategoryTextUndefined(uint16_t slot_offset) {
+    switch (static_cast<pixeldmx::paramsdmx::SlotsInfo>(slot_offset)) {
+        case SlotsInfo::TYPE:
+            return "Type";
+            break;
+        case SlotsInfo::COUNT:
+            return "Count";
+            break;
+        case SlotsInfo::GROUPING_COUNT:
+            return "Grouping Count";
+            break;
+        case SlotsInfo::MAP:
+            return "Map";
+            break;
+        case SlotsInfo::TEST_PATTERN:
+            return "Test Pattern";
+            break;
+        case SlotsInfo::PROGRAM:
+            return "Program";
+            break;
+        default:
+            break;
+    }
+
+    return common::kUndefined;
+}
+} // namespace rdm::slotinfo
