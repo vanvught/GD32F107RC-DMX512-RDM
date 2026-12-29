@@ -29,32 +29,32 @@
 #include <cassert>
 
 #include "pixelpatterns.h"
-#include "firmware/debug/debug_debug.h"
+#include "pixel_debug.h"
 
 class PixelTestPattern final : PixelPatterns {
    public:
     PixelTestPattern(pixelpatterns::Pattern pattern, uint32_t output_ports) : PixelPatterns(output_ports) {
-        DEBUG_ENTRY();
+        PIXEL_DEBUG_ENTRY();
 
         assert(s_this == nullptr);
         s_this = this;
 
         SetPattern(pattern);
 
-        DEBUG_EXIT();
+        PIXEL_DEBUG_EXIT();
     }
 
     bool SetPattern(pixelpatterns::Pattern pattern) {
-        DEBUG_ENTRY();
+        PIXEL_DEBUG_ENTRY();
 
         if (pattern >= pixelpatterns::Pattern::kLast) {
-            DEBUG_EXIT();
+            PIXEL_DEBUG_EXIT();
             return false;
         }
 
         pattern_ = pattern;
 
-        DEBUG_PRINTF("pattern_=%u", static_cast<unsigned>(pattern_));
+        PIXEL_DEBUG_PRINTF("pattern_=%u", static_cast<unsigned>(pattern_));
 
         const auto kColour1 = pixel::GetColour(0, 0, 0);
         const auto kColour2 = pixel::GetColour(100, 100, 100);
@@ -62,7 +62,7 @@ class PixelTestPattern final : PixelPatterns {
         constexpr auto kSteps = 10;
 
         for (uint32_t i = 0; i < PixelPatterns::GetActivePorts(); i++) {
-            DEBUG_PRINTF("i=%u", static_cast<unsigned>(i));
+            PIXEL_DEBUG_PRINTF("i=%u", static_cast<unsigned>(i));
 
             switch (pattern) {
                 case pixelpatterns::Pattern::kRainbowCycle:

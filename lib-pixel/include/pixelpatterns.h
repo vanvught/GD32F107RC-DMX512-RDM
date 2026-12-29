@@ -35,7 +35,7 @@
 #include "pixel.h"
 #include "pixelconfiguration.h"
 #include "timing.h"
-#include "firmware/debug/debug_debug.h"
+#include "pixel_debug.h"
 
 namespace pixelpatterns {
 #ifdef PIXELPATTERNS_MULTI
@@ -64,13 +64,13 @@ enum class Direction { kForward, kReverse };
 class PixelPatterns {
    public:
     explicit PixelPatterns(uint32_t active_ports) {
-        DEBUG_ENTRY();
-        DEBUG_PRINTF("active_ports=%u", static_cast<unsigned>(active_ports));
+        PIXEL_DEBUG_ENTRY();
+        PIXEL_DEBUG_PRINTF("active_ports=%u", static_cast<unsigned>(active_ports));
 
         s_active_ports = std::min(pixelpatterns::kMaxPorts, active_ports);
 
-        DEBUG_PRINTF("s_active_ports=%u", static_cast<unsigned>(s_active_ports));
-        DEBUG_EXIT();
+        PIXEL_DEBUG_PRINTF("s_active_ports=%u", static_cast<unsigned>(s_active_ports));
+        PIXEL_DEBUG_EXIT();
     }
 
     ~PixelPatterns() = default;
@@ -131,14 +131,14 @@ class PixelPatterns {
     }
 
     void None(uint32_t port_index) {
-        DEBUG_ENTRY();
-        DEBUG_PRINTF("port_index=%u", static_cast<unsigned>(port_index));
+        PIXEL_DEBUG_ENTRY();
+        PIXEL_DEBUG_PRINTF("port_index=%u", static_cast<unsigned>(port_index));
 
         Clear(port_index);
 
         s_port_config[port_index].active_pattern = pixelpatterns::Pattern::kNone;
 
-        DEBUG_EXIT();
+        PIXEL_DEBUG_EXIT();
     }
 
     void Run() {

@@ -35,17 +35,17 @@
 #ifdef CONFIG_PIXELDMX_ENABLE_GAMMATABLE
 #include "gamma/gamma_tables.h"
 #endif // CONFIG_PIXELDMX_ENABLE_GAMMATABLE
-#include "firmware/debug/debug_debug.h"
+#include "pixel_debug.h"
 
 class PixelConfiguration {
    public:
     PixelConfiguration() {
-        DEBUG_ENTRY();
+        PIXEL_DEBUG_ENTRY();
 
         assert(s_this == nullptr);
         s_this = this;
 
-        DEBUG_EXIT();
+        PIXEL_DEBUG_EXIT();
     }
 
     ~PixelConfiguration() = default;
@@ -114,7 +114,7 @@ class PixelConfiguration {
 #endif // CONFIG_PIXELDMX_ENABLE_GAMMATABLE
 
     void Validate() {
-        DEBUG_ENTRY();
+        PIXEL_DEBUG_ENTRY();
 
         if (type_ == pixel::LedType::kUndefined) {
             type_ = pixel::LedType::kWS2812B;
@@ -200,7 +200,7 @@ class PixelConfiguration {
         gamma_value_ = gamma::GetValue(gamma_table_);
 #endif // CONFIG_PIXELDMX_ENABLE_GAMMATABLE
 
-        DEBUG_EXIT();
+        PIXEL_DEBUG_EXIT();
     }
 
     bool RefreshNeeded() const { return refresh_needed_; }
