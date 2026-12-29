@@ -40,8 +40,8 @@ void On(Mode mode) {
 
     if ((mode == Mode::kLoud) && (!s_is_on)) {
         s_is_on = true;
-        s_pattern = PixelTestPattern::Get()->GetPattern();
-        PixelTestPattern::Get()->SetPattern(pixelpatterns::Pattern::kFade);
+        s_pattern = PixelTestPattern::Instance().GetPattern();
+        PixelTestPattern::Instance().SetPattern(pixelpatterns::Pattern::kFade);
         rdm::Responder::Get()->DmxDisableOutput(true);
     }
 
@@ -54,7 +54,7 @@ void Off([[maybe_unused]] Mode mode) {
 
     if (s_is_on) {
         s_is_on = false;
-        PixelTestPattern::Get()->SetPattern(s_pattern);
+        PixelTestPattern::Instance().SetPattern(s_pattern);
         rdm::Responder::Get()->DmxDisableOutput(pixelpatterns::Pattern::kNone != s_pattern);
     }
 

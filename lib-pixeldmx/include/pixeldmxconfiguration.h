@@ -34,6 +34,7 @@
 #include "dmxnode.h"
 #include "pixelconfiguration.h"
 #include "pixeltype.h"
+#include "pixeldmx_debug.h"
 
 namespace pixeldmxconfiguration {
 struct PortInfo {
@@ -45,12 +46,12 @@ struct PortInfo {
 class PixelDmxConfiguration : public PixelConfiguration {
    public:
     PixelDmxConfiguration() {
-        DEBUG_ENTRY();
+        PIXELDMX_DEBUG_ENTRY();
 
         assert(s_this == nullptr);
         s_this = this;
 
-        DEBUG_EXIT();
+        PIXELDMX_DEBUG_EXIT();
     }
 
     ~PixelDmxConfiguration() = default;
@@ -82,7 +83,7 @@ class PixelDmxConfiguration : public PixelConfiguration {
     [[nodiscard]] uint16_t GetDmxFootprint() const { return dmx_footprint_; }
 
     void Validate(uint32_t ports_max) {
-        DEBUG_ENTRY();
+        PIXELDMX_DEBUG_ENTRY();
 
         PixelConfiguration::Validate();
 
@@ -129,25 +130,25 @@ class PixelDmxConfiguration : public PixelConfiguration {
 #endif // NODE_DDP_DISPLAY
         }
 
-        DEBUG_EXIT();
+        PIXELDMX_DEBUG_EXIT();
     }
 
     void Print() {
         PixelConfiguration::Print();
         puts("Pixel DMX configuration");
-        printf(" Outputs        : %u\n", static_cast<unsigned>(output_ports_));
-        printf(" Grouping count : %u [Groups : %u]\n", static_cast<unsigned>(grouping_count_), static_cast<unsigned>(groups_));
-        printf(" Universes      : %u\n", static_cast<unsigned>(universes_));
-        printf(" DmxFootprint   : %u\n", static_cast<unsigned>(dmx_footprint_));
+        printf(" Outputs: %u\n", static_cast<unsigned>(output_ports_));
+        printf(" Grouping count: %u [Groups : %u]\n", static_cast<unsigned>(grouping_count_), static_cast<unsigned>(groups_));
+        printf(" Universes: %u\n", static_cast<unsigned>(universes_));
+        printf(" DMX footprint: %u\n", static_cast<unsigned>(dmx_footprint_));
 
-#ifndef NDEBUG
-        const auto& begin_index_port = port_info_.begin_index_port;
-        printf(" %u:%u:%u:%u -> %u\n", static_cast<unsigned>(begin_index_port[0]), static_cast<unsigned>(begin_index_port[1]), static_cast<unsigned>(begin_index_port[2]), static_cast<unsigned>(begin_index_port[3]),
-               static_cast<unsigned>(port_info_.protocol_port_index_last));
-#endif // NDEBUG
+        if constexpr (pixeldmx::kDebugEnabled) {
+            const auto& begin_index_port = port_info_.begin_index_port;
+            printf(" %u:%u:%u:%u -> %u\n", static_cast<unsigned>(begin_index_port[0]), static_cast<unsigned>(begin_index_port[1]), static_cast<unsigned>(begin_index_port[2]), static_cast<unsigned>(begin_index_port[3]),
+                   static_cast<unsigned>(port_info_.protocol_port_index_last));
+        }
     }
 
-    static PixelDmxConfiguration& Get() {
+    static PixelDmxConfiguration& Instance() {
         assert(s_this != nullptr);
         return *s_this;
     }

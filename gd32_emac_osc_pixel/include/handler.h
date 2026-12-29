@@ -53,9 +53,9 @@ public:
 	}
 
 	void Info(int32_t handle, uint32_t remote_ip, uint16_t port_outgoing) override {
-		OscSimpleSend MsgSendLedType(handle, remote_ip, port_outgoing, "/info/ledtype", "s", const_cast<char *>(pixel::GetTypeName(PixelConfiguration::Get().GetType())));
-		OscSimpleSend MsgSendLedCount(handle, remote_ip, port_outgoing, "/info/ledcount", "i", static_cast<int>(PixelConfiguration::Get().GetCount()));
-		OscSimpleSend MsgSendGroupCount(handle, remote_ip, port_outgoing, "/info/groupcount", "i", static_cast<int>(PixelDmxConfiguration::Get().GetGroupingCount()));
+		OscSimpleSend MsgSendLedType(handle, remote_ip, port_outgoing, "/info/ledtype", "s", const_cast<char *>(pixel::GetTypeName(PixelConfiguration::Instance().GetType())));
+		OscSimpleSend MsgSendLedCount(handle, remote_ip, port_outgoing, "/info/ledcount", "i", static_cast<int>(PixelConfiguration::Instance().GetCount()));
+		OscSimpleSend MsgSendGroupCount(handle, remote_ip, port_outgoing, "/info/groupcount", "i", static_cast<int>(PixelDmxConfiguration::Instance().GetGroupingCount()));
 	}
 
 private:

@@ -33,7 +33,7 @@
 #include "gd32_gpio.h"
 #include "gd32_dma.h"
 #include "gd32_dma_memcpy32.h"
-#include "../../debug.h"
+#include "pixel_debug.h"
 
 #if defined(GD32F20X) || defined(GD32F4XX)
 [[gnu::section(".pixel"), gnu::aligned(4), gnu::used]]
@@ -91,7 +91,7 @@ void Timer10Config() {
 void PixelOutputMulti::Blackout() {
     PIXEL_DEBUG_ENTRY();
 
-    auto& pixel_configuration = PixelConfiguration::Get();
+    auto& pixel_configuration = PixelConfiguration::Instance();
 
     if (pixel_configuration.IsRTZProtocol()) {
         auto* p = reinterpret_cast<uint32_t*>(s_pixel_buffer_data);
@@ -189,7 +189,7 @@ PixelOutputMulti::PixelOutputMulti() {
 void PixelOutputMulti::ApplyConfiguration() {
     PIXEL_DEBUG_ENTRY();
 
-    auto& pixel_configuration = PixelConfiguration::Get();
+    auto& pixel_configuration = PixelConfiguration::Instance();
 
     pixel_configuration.Validate();
 
@@ -559,7 +559,7 @@ void PixelOutputMulti::Setup(uint32_t frequency) {
 
     // BEGIN Buffer setup
 
-    auto& pixel_configuration = PixelConfiguration::Get();
+    auto& pixel_configuration = PixelConfiguration::Instance();
     const auto kType = pixel_configuration.GetType();
 
     if ((kType == pixel::LedType::kAPA102) || (kType == pixel::LedType::kSK9822) || (kType == pixel::LedType::kP9813)) {
@@ -583,7 +583,7 @@ void PixelOutputMulti::Setup(uint32_t frequency) {
 void PixelOutputMulti::FullOn() {
     PIXEL_DEBUG_ENTRY();
 
-    auto& pixel_configuration = PixelConfiguration::Get();
+    auto& pixel_configuration = PixelConfiguration::Instance();
 
     if (pixel_configuration.IsRTZProtocol()) {
         auto* p = reinterpret_cast<uint32_t*>(s_pixel_buffer_data);
@@ -657,7 +657,7 @@ void PixelOutputMulti::Update() {
     dma::memcpy32::StartDma(reinterpret_cast<uint8_t*>(s_pixel_buffer_dma), reinterpret_cast<uint8_t*>(s_pixel_buffer_data), buffer_size_ / 2);
 #endif // DMA_MEMCPY32_DISABLE_IRQ
 
-    const auto& pixel_configuration = PixelConfiguration::Get();
+    const auto& pixel_configuration = PixelConfiguration::Instance();
 
     if (pixel_configuration.IsRTZProtocol()) {
         uint32_t chctl_ch0 = DMA_CHCTL(TIMER2_DMAx, TIMER2_CH0_DMA_CHx);

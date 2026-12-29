@@ -101,10 +101,10 @@ uint32_t RDMHandler::GetParameterDescriptionCount() const {
 }
 
 namespace rdmhandler {
-bool HandleManufactureerPidGet(uint16_t pid, [[maybe_unused]] const ManufacturerParamData* in, ManufacturerParamData* out, uint16_t& reason) {
+bool HandleManufacturerPidGet(uint16_t pid, [[maybe_unused]] const ManufacturerParamData* in, ManufacturerParamData* out, uint16_t& reason) {
     PIXELDMX_DEBUG_PRINTF("pid=%x", __builtin_bswap16(pid));
 
-    auto& pixeldmx_configuration = PixelDmxConfiguration::Get();
+    auto& pixeldmx_configuration = PixelDmxConfiguration::Instance();
 
     switch (pid) {
         case E120_MANUFACTURER_PIXEL_TYPE::kCode: {
@@ -121,10 +121,10 @@ bool HandleManufactureerPidGet(uint16_t pid, [[maybe_unused]] const Manufacturer
             return true;
         }
         case E120_MANUFACTURER_PIXEL_GROUPING_COUNT::kCode: {
-            const auto kGrouingCount = pixeldmx_configuration.GetGroupingCount();
+            const auto kGroupingCount = pixeldmx_configuration.GetGroupingCount();
             out->pdl = 2;
-            out->param_data[0] = static_cast<uint8_t>(kGrouingCount >> 8);
-            out->param_data[1] = static_cast<uint8_t>(kGrouingCount);
+            out->param_data[0] = static_cast<uint8_t>(kGroupingCount >> 8);
+            out->param_data[1] = static_cast<uint8_t>(kGroupingCount);
             return true;
         }
         case E120_MANUFACTURER_PIXEL_MAP::kCode: {
@@ -142,28 +142,28 @@ bool HandleManufactureerPidGet(uint16_t pid, [[maybe_unused]] const Manufacturer
 }
 
 #ifdef CONFIG_RDM_MANUFACTURER_PIDS_SET
-bool HandleManufactureerPidSet(bool is_broadcast, uint16_t pid, const ParameterDescription& parameter_description, const ManufacturerParamData* in, [[maybe_unused]] ManufacturerParamData* out, uint16_t& reason) {
+bool HandleManufacturerPidSet(bool is_broadcast, uint16_t pid, const ParameterDescription& parameter_description, const ManufacturerParamData* in, [[maybe_unused]] ManufacturerParamData* out, uint16_t& reason) {
     PIXELDMX_DEBUG_PRINTF("pid=%x", __builtin_bswap16(pid));
 
     if (is_broadcast) {
         return false;
     }
 
-    auto& pixeldmx_configuration = PixelDmxConfiguration::Get();
+    auto& pixeldmx_configuration = PixelDmxConfiguration::Instance();
 
     switch (pid) {
         case E120_MANUFACTURER_PIXEL_COUNT::kCode: {
             if (in->pdl == 2) {
                 const uint16_t kCount = in->param_data[1] | in->param_data[0] << 8;
 
-                if ((kCount < parameter_description.min_value) && (kCount > parameter_description.max_value)) {
+                if ((kCount < parameter_description.min_value) || (kCount > parameter_description.max_value)) {
                     reason = E120_NR_DATA_OUT_OF_RANGE;
                     return false;
                 }
 
                 pixeldmx_configuration.SetCount(kCount);
                 dmxled_store::SaveCount(kCount);
-                PixelOutputType::Get()->ApplyConfiguration();
+                PixelOutputType::Instance().ApplyConfiguration();
                 return true;
             }
 
@@ -172,16 +172,16 @@ bool HandleManufactureerPidSet(bool is_broadcast, uint16_t pid, const ParameterD
         }
         case E120_MANUFACTURER_PIXEL_GROUPING_COUNT::kCode: {
             if (in->pdl == 2) {
-                const uint16_t kGrouingCount = in->param_data[1] | in->param_data[0] << 8;
+                const uint16_t kGroupingCount = in->param_data[1] | in->param_data[0] << 8;
 
-                if ((kGrouingCount < parameter_description.min_value) && (kGrouingCount > parameter_description.max_value)) {
+                if ((kGroupingCount < parameter_description.min_value) && (kGroupingCount > parameter_description.max_value)) {
                     reason = E120_NR_DATA_OUT_OF_RANGE;
                     return false;
                 }
 
-                pixeldmx_configuration.SetGroupingCount(kGrouingCount);
-                dmxled_store::SaveGroupingCount(kGrouingCount);
-                PixelOutputType::Get()->ApplyConfiguration();
+                pixeldmx_configuration.SetGroupingCount(kGroupingCount);
+                dmxled_store::SaveGroupingCount(kGroupingCount);
+                PixelOutputType::Instance().ApplyConfiguration();
                 return true;
             }
 
@@ -199,7 +199,7 @@ bool HandleManufactureerPidSet(bool is_broadcast, uint16_t pid, const ParameterD
 
                 pixeldmx_configuration.SetMap(kMap);
                 dmxled_store::SaveMap(std::to_underlying(kMap));
-                PixelOutputType::Get()->ApplyConfiguration();
+                PixelOutputType::Instance().ApplyConfiguration();
                 return true;
             }
 

@@ -29,7 +29,7 @@
 #include "pixeloutput.h"
 #include "pixelconfiguration.h"
 #include "gd32_spi.h"
-#include "../../debug.h"
+#include "pixel_debug.h"
 
 static uint32_t s_tmp;
 
@@ -55,7 +55,7 @@ PixelOutput::~PixelOutput() {
 void PixelOutput::ApplyConfiguration() {
     PIXEL_DEBUG_ENTRY();
 
-    auto& pixel_configuration = PixelConfiguration::Get();
+    auto& pixel_configuration = PixelConfiguration::Instance();
 
     pixel_configuration.Validate();
 
@@ -137,7 +137,7 @@ void PixelOutput::Blackout() {
     auto* buffer = buffer_;
     buffer_ = blackout_buffer_;
 
-    auto& pixel_configuration = PixelConfiguration::Get();
+    auto& pixel_configuration = PixelConfiguration::Instance();
 
     const auto kType = pixel_configuration.GetType();
     const auto kCount = pixel_configuration.GetCount();
@@ -182,7 +182,7 @@ void PixelOutput::FullOn() {
     auto* buffer = buffer_;
     buffer_ = blackout_buffer_;
 
-    auto& pixel_configuration = PixelConfiguration::Get();
+    auto& pixel_configuration = PixelConfiguration::Instance();
 
     const auto kType = pixel_configuration.GetType();
     const auto kCount = pixel_configuration.GetCount();

@@ -28,7 +28,6 @@
 #include <cstdint>
 #include <cstring>
 #include <type_traits>
-#include <cassert>
 #include <utility>
 #include <string_view>
 

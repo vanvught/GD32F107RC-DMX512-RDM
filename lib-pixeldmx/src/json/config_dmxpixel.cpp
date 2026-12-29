@@ -46,7 +46,7 @@ uint32_t GetPixelDmx(char* buffer, uint32_t length) {
             doc[key] = std::string_view{t, static_cast<size_t>(end - t)};
         };
 
-        auto& pixel_configuration = PixelConfiguration::Get();
+        auto& pixel_configuration = PixelConfiguration::Instance();
         doc[DmxLedParamsConst::kType.name] = pixel::GetTypeName(pixel_configuration.GetType());
         doc[DmxLedParamsConst::kCount.name] = pixel_configuration.GetCount();
         kWriteFixed(DmxLedParamsConst::kT0H.name, pixel::ConvertTxH(pixel_configuration.GetLowCode()), 2U);
@@ -58,7 +58,7 @@ uint32_t GetPixelDmx(char* buffer, uint32_t length) {
         doc[DmxLedParamsConst::kGammaCorrection.name] = static_cast<uint32_t>(pixel_configuration.IsEnableGammaCorrection());
         kWriteFixed(DmxLedParamsConst::kGammaValue.name, static_cast<float>(pixel_configuration.GetGammaTableValue()) / 10.0F, 1U);
 #endif // CONFIG_PIXELDMX_ENABLE_GAMMATABLE
-        auto& pixel_dmx_configuration = PixelDmxConfiguration::Get();
+        auto& pixel_dmx_configuration = PixelDmxConfiguration::Instance();
         doc[DmxLedParamsConst::kGroupingCount.name] = pixel_dmx_configuration.GetGroupingCount();
 #ifdef OUTPUT_DMX_PIXEL_MULTI
         doc[DmxLedParamsConst::kActiveOutputPorts.name] = pixel_dmx_configuration.GetOutputPorts();
@@ -74,7 +74,7 @@ uint32_t GetPixelDmx(char* buffer, uint32_t length) {
             doc[PixelDmxParamsConst::kStartUniPort[i].name] = static_cast<uint32_t>(ConfigStore::Instance().DmxLedIndexedGetStartUniverse(i));
         }
 
-        doc[DmxLedParamsConst::kTestPattern.name] = static_cast<uint32_t>(PixelTestPattern::Get()->GetPattern());
+        doc[DmxLedParamsConst::kTestPattern.name] = static_cast<uint32_t>(PixelTestPattern::Instance().GetPattern());
     });
 }
 

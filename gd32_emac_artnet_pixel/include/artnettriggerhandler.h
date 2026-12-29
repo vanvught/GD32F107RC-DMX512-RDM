@@ -29,83 +29,86 @@
 
 #include "artnettrigger.h"
 #include "artnetnode.h"
-
 #include "dmxnode_outputtype.h"
-
 #include "pixelpatterns.h"
 #include "pixeltestpattern.h"
-
 #include "display.h"
 #include "displayudf.h"
+#include "firmware/debug/debug_debug.h"
 
 class ArtNetTriggerHandler {
-public:
-	ArtNetTriggerHandler(DmxNodeOutputType *pDmxNodeOutputType): m_pDmxNodeOutputType(pDmxNodeOutputType) {
-		assert(s_this == nullptr);
-		s_this = this;
+   public:
+    explicit ArtNetTriggerHandler(DmxNodeOutputType* dmx_node_output_type) : dmx_node_output_type_(dmx_node_output_type) {
+        assert(s_this == nullptr);
+        s_this = this;
 
-		ArtNetNode::Get()->SetArtTriggerCallbackFunctionPtr(StaticCallbackFunction);
-	}
+        ArtNetNode::Get()->SetArtTriggerCallbackFunctionPtr(StaticCallbackFunction);
+    }
 
-	~ArtNetTriggerHandler() = default;
+    ~ArtNetTriggerHandler() = default;
 
-	void static StaticCallbackFunction(const ArtNetTrigger *pArtNetTrigger) {
-		assert(s_this != nullptr);
-		s_this->Handler(pArtNetTrigger);
-	}
+    void static StaticCallbackFunction(const ArtNetTrigger* trigger) {
+        assert(s_this != nullptr);
+        s_this->Handler(trigger);
+    }
 
-private:
-	void Handler(const ArtNetTrigger *pArtNetTrigger) {
-		if (pArtNetTrigger->key == ArtTriggerKey::kArtTriggerKeyShow) {
-			ArtNetNode::Get()->SetOutput(m_pDmxNodeOutputType);
+   private:
+    void Handler(const ArtNetTrigger* trigger) {
+        if (trigger->key == ArtTriggerKey::kArtTriggerKeyShow) {
+            ArtNetNode::Get()->SetOutput(dmx_node_output_type_);
 
-			const auto nShow = static_cast<pixelpatterns::Pattern>(pArtNetTrigger->sub_key);
+            const auto kShow = static_cast<pixelpatterns::Pattern>(trigger->sub_key);
 
-			if (nShow == PixelTestPattern::Get()->GetPattern()) {
-				return;
-			}
+            DEBUG_PRINTF("kShow=%u", static_cast<unsigned>(kShow));
 
-			const auto isSet = PixelTestPattern::Get()->SetPattern(nShow);
+            if (kShow == PixelTestPattern::Instance().GetPattern()) {
+                return;
+            }
 
-			if (!isSet) {
-				return;
-			}
+            const auto kIsSet = PixelTestPattern::Instance().SetPattern(kShow);
 
-			if (static_cast<pixelpatterns::Pattern>(nShow) != pixelpatterns::Pattern::kNone) {
-				ArtNetNode::Get()->SetOutput(nullptr);
-				Display::Get()->ClearLine(6);
-				Display::Get()->Printf(6, "%s:%u", PixelPatterns::GetName(nShow), static_cast<uint32_t>(nShow));
-			} else {
-				m_pDmxNodeOutputType->Blackout(true);
-				DisplayUdf::Get()->Show();
-			}
+            DEBUG_PRINTF("kIsSet=%u", static_cast<unsigned>(kIsSet));
 
-			return;
-		}
+            if (!kIsSet) {
+                return;
+            }
 
-		if (pArtNetTrigger->key == ArtTriggerKey::kArtTriggerUndefined) {
-			if (pArtNetTrigger->sub_key == 0) {
-				const auto isSet = PixelTestPattern::Get()->SetPattern(pixelpatterns::Pattern::kNone);
+            if (kShow != pixelpatterns::Pattern::kNone) {
+                ArtNetNode::Get()->SetOutput(nullptr);
+                Display::Get()->ClearLine(6);
+                Display::Get()->Printf(6, "%s:%u", PixelPatterns::GetName(kShow), static_cast<uint32_t>(kShow));
+            } else {
+                dmx_node_output_type_->Blackout(true);
+                DisplayUdf::Get()->Show();
+            }
 
-				if (!isSet) {
-					return;
-				}
+            return;
+        }
 
-				ArtNetNode::Get()->SetOutput(nullptr);
+        if (trigger->key == ArtTriggerKey::kArtTriggerUndefined) {
+            if (trigger->sub_key == 0) {
+                const auto kIsSet = PixelTestPattern::Instance().SetPattern(pixelpatterns::Pattern::kNone);
 
-				const auto *pData = &pArtNetTrigger->data[0];
-				const uint32_t nColour = pData[0] | (static_cast<uint32_t>(pData[1]) << 8) | (static_cast<uint32_t>(pData[2]) << 16) | (static_cast<uint32_t>(pData[3]) << 24);
+                DEBUG_PRINTF("kIsSet=%u", static_cast<unsigned>(kIsSet));
 
-				pixel::SetPixelColour(0, nColour);
-				pixel::Update();
-			}
-		}
-	}
+                if (!kIsSet) {
+                    return;
+                }
 
-private:
-	DmxNodeOutputType *m_pDmxNodeOutputType;
+                ArtNetNode::Get()->SetOutput(nullptr);
 
-	static inline ArtNetTriggerHandler *s_this;
+                const auto* const kData = &trigger->data[0];
+                const uint32_t kColour = kData[0] | (static_cast<uint32_t>(kData[1]) << 8) | (static_cast<uint32_t>(kData[2]) << 16) | (static_cast<uint32_t>(kData[3]) << 24);
+
+                pixel::SetPixelColour(0, kColour);
+                pixel::Update();
+            }
+        }
+    }
+
+    DmxNodeOutputType* dmx_node_output_type_;
+
+    static inline ArtNetTriggerHandler* s_this;
 };
 
 #endif // ARTNETTRIGGERHANDLER_H_

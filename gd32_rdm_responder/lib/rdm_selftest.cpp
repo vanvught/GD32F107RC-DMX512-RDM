@@ -34,11 +34,11 @@
 
 namespace rdm::selftest {
 uint8_t Get() {
-    return static_cast<uint8_t>(PixelTestPattern::Get()->GetPattern());
+    return static_cast<uint8_t>(PixelTestPattern::Instance().GetPattern());
 }
 
 bool Set(uint8_t self_test) {
-    const auto kIsSet = PixelTestPattern::Get()->SetPattern(static_cast<pixelpatterns::Pattern>(self_test));
+    const auto kIsSet = PixelTestPattern::Instance().SetPattern(static_cast<pixelpatterns::Pattern>(self_test));
 
     if (!kIsSet) {
         return false;

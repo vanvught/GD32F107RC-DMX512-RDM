@@ -100,7 +100,7 @@ class PixelPatterns {
 
         s_port_config[port_index].active_pattern = pixelpatterns::Pattern::kTheaterChase;
         s_port_config[port_index].interval = interval;
-        s_port_config[port_index].total_steps = PixelConfiguration::Get().GetCount();
+        s_port_config[port_index].total_steps = PixelConfiguration::Instance().GetCount();
         s_port_config[port_index].colour1 = colour1;
         s_port_config[port_index].colour2 = colour2;
         s_port_config[port_index].pixel_index = 0;
@@ -112,7 +112,7 @@ class PixelPatterns {
 
         s_port_config[port_index].active_pattern = pixelpatterns::Pattern::kColorWipe;
         s_port_config[port_index].interval = interval;
-        s_port_config[port_index].total_steps = PixelConfiguration::Get().GetCount();
+        s_port_config[port_index].total_steps = PixelConfiguration::Instance().GetCount();
         s_port_config[port_index].colour1 = colour;
         s_port_config[port_index].pixel_index = 0;
         s_port_config[port_index].direction = direction;
@@ -161,9 +161,10 @@ class PixelPatterns {
    private:
     void RainbowCycleUpdate(uint32_t port_index) {
         const auto kIndex = s_port_config[port_index].pixel_index;
+        const auto kCount = PixelConfiguration::Instance().GetCount();
 
-        for (uint32_t i = 0; i < PixelConfiguration::Get().GetCount(); i++) {
-            pixel::SetPixelColour(port_index, i, Wheel(((i * 256U / PixelConfiguration::Get().GetCount()) + kIndex) & 0xFF));
+        for (uint32_t i = 0; i < kCount; i++) {
+            pixel::SetPixelColour(port_index, i, Wheel(((i * 256U / kCount) + kIndex) & UINT8_MAX));
         }
 
         Increment(port_index);
@@ -174,7 +175,7 @@ class PixelPatterns {
         const auto kColour2 = s_port_config[port_index].colour2;
         const auto kPixelIndex = s_port_config[port_index].pixel_index;
 
-        for (uint32_t i = 0; i < PixelConfiguration::Get().GetCount(); i++) {
+        for (uint32_t i = 0; i < PixelConfiguration::Instance().GetCount(); i++) {
             if ((i + kPixelIndex) % 3 == 0) {
                 pixel::SetPixelColour(port_index, i, kColour1);
             } else {
@@ -203,7 +204,7 @@ class PixelPatterns {
         const auto kIndex = config.pixel_index;
         const auto kInvIndex = kTotalSteps - kIndex;
 
-        const auto kInterp = [=](uint8_t a, uint8_t b) -> uint8_t { return static_cast<uint8_t>((a * kInvIndex + b * kIndex) / kTotalSteps); };
+        const auto kInterp = [=](uint8_t a, uint8_t b) -> uint8_t { return static_cast<uint8_t>(((a * kInvIndex) + (b * kIndex)) / kTotalSteps); };
 
         const auto kRed = kInterp(kColor1.Red(), kColor2.Red());
         const auto kGreen = kInterp(kColor1.Green(), kColor2.Green());
@@ -243,17 +244,19 @@ class PixelPatterns {
     }
 
     uint32_t Wheel(uint8_t wheel_position) {
-        wheel_position = static_cast<uint8_t>(255U - wheel_position);
+        wheel_position = static_cast<uint8_t>(UINT8_MAX - wheel_position);
 
         if (wheel_position < 85) {
-            return pixel::GetColour(static_cast<uint8_t>(255U - wheel_position * 3), 0, static_cast<uint8_t>(wheel_position * 3));
-        } else if (wheel_position < 170U) {
-            wheel_position = static_cast<uint8_t>(wheel_position - 85U);
-            return pixel::GetColour(0, static_cast<uint8_t>(wheel_position * 3), static_cast<uint8_t>(255U - wheel_position * 3));
-        } else {
-            wheel_position = static_cast<uint8_t>(wheel_position - 170U);
-            return pixel::GetColour(static_cast<uint8_t>(wheel_position * 3), static_cast<uint8_t>(255U - wheel_position * 3), 0);
+            return pixel::GetColour(static_cast<uint8_t>(UINT8_MAX - (wheel_position * 3)), 0, static_cast<uint8_t>(wheel_position * 3));
         }
+
+        if (wheel_position < 170U) {
+            wheel_position = static_cast<uint8_t>(wheel_position - 85U);
+            return pixel::GetColour(0, static_cast<uint8_t>(wheel_position * 3), static_cast<uint8_t>(UINT8_MAX - (wheel_position * 3)));
+        }
+
+        wheel_position = static_cast<uint8_t>(wheel_position - 170U);
+        return pixel::GetColour(static_cast<uint8_t>(wheel_position * 3), static_cast<uint8_t>(UINT8_MAX - (wheel_position * 3)), 0);
     }
 
     void Increment(uint32_t port_index) {

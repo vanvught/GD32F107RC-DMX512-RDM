@@ -71,7 +71,7 @@ void PixelDmxParamsRdm::SetDataImpl([[maybe_unused]] uint32_t port_index, const 
             const auto kCount = data[static_cast<uint32_t>(pixeldmx::paramsdmx::SlotsInfo::COUNT)];
             const auto kGroupingCount = data[static_cast<uint32_t>(pixeldmx::paramsdmx::SlotsInfo::GROUPING_COUNT)];
 
-            auto& configuration = PixelDmxConfiguration::Get();
+            auto& configuration = PixelDmxConfiguration::Instance();
             configuration.SetType(static_cast<pixel::LedType>(kType));
             configuration.SetMap(static_cast<pixel::LedMap>(kMap));
             configuration.SetCount(kCount);

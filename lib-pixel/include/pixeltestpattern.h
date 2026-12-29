@@ -90,16 +90,16 @@ class PixelTestPattern final : PixelPatterns {
     }
 
     void Run() {
-        if (__builtin_expect((pattern_ != pixelpatterns::Pattern::kNone), 0)) {
+        if (pattern_ != pixelpatterns::Pattern::kNone) [[unlikely]] {
             PixelPatterns::Run();
         }
     }
 
     pixelpatterns::Pattern GetPattern() const { return pattern_; }
 
-    static PixelTestPattern* Get() {
+    static PixelTestPattern& Instance() {
         assert(s_this != nullptr);
-        return s_this;
+        return *s_this;
     }
 
    private:

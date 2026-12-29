@@ -26,6 +26,7 @@
 #define LIB_PIXEL_INCLUDE_PIXELOUTPUT_H_
 
 #include <cstdint>
+#include <cassert>
 
 #ifdef GD32
 #include "gd32_spi.h"
@@ -61,7 +62,10 @@ class PixelOutput {
         return 0;
     }
 
-    static PixelOutput* Get() { return s_this; }
+    static PixelOutput& Instance() {
+        assert(s_this != nullptr);
+        return *s_this;
+    }
 
    private:
     void SetupBuffers();

@@ -30,7 +30,6 @@
 #pragma GCC optimize("no-tree-loop-distribute-patterns")
 
 #include <cstdint>
-#include <cassert>
 
 #ifdef PIXELPATTERNS_MULTI
 #include "pixeloutputmulti.h"
@@ -52,60 +51,59 @@ inline uint32_t GetColour(uint8_t red, uint8_t green, uint8_t blue, uint8_t whit
 struct PixelColours {
     constexpr explicit PixelColours(uint32_t value) : value_(value) {}
 
-    constexpr uint8_t White() const { return static_cast<uint8_t>((value_ >> 24) & 0xFF); }
-    constexpr uint8_t Red() const { return static_cast<uint8_t>((value_ >> 16) & 0xFF); }
-    constexpr uint8_t Green() const { return static_cast<uint8_t>((value_ >> 8) & 0xFF); }
-    constexpr uint8_t Blue() const { return static_cast<uint8_t>(value_ & 0xFF); }
-    constexpr uint32_t Raw() const { return value_; }
+    [[nodiscard]] constexpr uint8_t White() const { return static_cast<uint8_t>((value_ >> 24) & UINT8_MAX); }
+    [[nodiscard]] constexpr uint8_t Red() const { return static_cast<uint8_t>((value_ >> 16) & UINT8_MAX); }
+    [[nodiscard]] constexpr uint8_t Green() const { return static_cast<uint8_t>((value_ >> 8) & UINT8_MAX); }
+    [[nodiscard]] constexpr uint8_t Blue() const { return static_cast<uint8_t>(value_ & UINT8_MAX); }
+    [[nodiscard]] constexpr uint32_t Raw() const { return value_; }
 
    private:
     uint32_t value_;
 };
 
 inline void SetPixelColour([[maybe_unused]] uint32_t port_index, uint32_t pixel_index, uint32_t colour) {
-    auto* output_type = PixelOutputType::Get();
-    assert(output_type != nullptr);
-
+    auto& output_type = PixelOutputType::Instance();
     const pixel::PixelColours kColours(colour);
 
 #ifdef PIXELPATTERNS_MULTI
-    switch (PixelConfiguration::Get().GetType()) {
+    switch (PixelConfiguration::Instance().GetType()) {
         case pixel::LedType::kWS2801:
-            output_type->SetColourWS2801(port_index, pixel_index, kColours.Red(), kColours.Green(), kColours.Blue());
+            output_type.SetColourWS2801(port_index, pixel_index, kColours.Red(), kColours.Green(), kColours.Blue());
             break;
 
         case pixel::LedType::kAPA102:
         case pixel::LedType::kSK9822:
-            output_type->SetPixel4Bytes(port_index, pixel_index, 0xFF, kColours.Red(), kColours.Green(), kColours.Blue());
+            output_type.SetPixel4Bytes(port_index, pixel_index, UINT8_MAX, kColours.Red(), kColours.Green(), kColours.Blue());
             break;
 
         case pixel::LedType::kP9813: {
             const auto kRed = kColours.Red();
+            const auto kGreen = kColours.Green();
             const auto kBlue = kColours.Blue();
-            const uint8_t kFlag = static_cast<uint8_t>(0xC0 | ((~kBlue & 0xC0) >> 2) | ((~kRed & 0xC0) >> 4) | ((~kRed & 0xC0) >> 6));
-            output_type->SetPixel4Bytes(port_index, pixel_index, kFlag, kBlue, kColours.Green(), kRed);
+            const uint8_t kFlag = static_cast<uint8_t>(0xC0 | ((~kBlue & 0xC0) >> 2) | ((~kGreen & 0xC0) >> 4) | ((~kRed & 0xC0) >> 6));
+            output_type.SetPixel4Bytes(port_index, pixel_index, kFlag, kBlue, kGreen, kRed);
             break;
         }
 
         case pixel::LedType::kSK6812W:
-            output_type->SetColourRTZ(port_index, pixel_index, kColours.Red(), kColours.Green(), kColours.Blue(), kColours.White());
+            output_type.SetColourRTZ(port_index, pixel_index, kColours.Red(), kColours.Green(), kColours.Blue(), kColours.White());
             break;
 
         default:
-            output_type->SetColourRTZ(port_index, pixel_index, kColours.Red(), kColours.Green(), kColours.Blue());
+            output_type.SetColourRTZ(port_index, pixel_index, kColours.Red(), kColours.Green(), kColours.Blue());
             break;
     }
 #else // !PIXELPATTERNS_MULTI
-    auto& pixel_configuration = PixelConfiguration::Get();
+    auto& pixel_configuration = PixelConfiguration::Instance();
     const auto kType = pixel_configuration.GetType();
 
     if (kType != pixel::LedType::kSK6812W) {
-        output_type->SetPixel(pixel_index, kColours.Red(), kColours.Green(), kColours.Blue());
+        output_type.SetPixel(pixel_index, kColours.Red(), kColours.Green(), kColours.Blue());
     } else {
         if ((kColours.Red() == kColours.Green()) && (kColours.Green() == kColours.Blue())) {
-            output_type->SetPixel(pixel_index, 0x00, 0x00, 0x00, kColours.Red());
+            output_type.SetPixel(pixel_index, 0x00, 0x00, 0x00, kColours.Red());
         } else {
-            output_type->SetPixel(pixel_index, kColours.Red(), kColours.Green(), kColours.Blue(), 0x00);
+            output_type.SetPixel(pixel_index, kColours.Red(), kColours.Green(), kColours.Blue(), 0x00);
         }
     }
 
@@ -113,23 +111,19 @@ inline void SetPixelColour([[maybe_unused]] uint32_t port_index, uint32_t pixel_
 }
 
 inline void SetPixelColour(uint32_t port_index, uint32_t colour) {
-    const auto kCount = PixelConfiguration::Get().GetCount();
+    const auto kCount = PixelConfiguration::Instance().GetCount();
 
     for (uint32_t i = 0; i < kCount; i++) {
         SetPixelColour(port_index, i, colour);
     }
 }
 
-inline bool IsUpdating() {
-    auto* output_type = PixelOutputType::Get();
-    assert(output_type != nullptr);
-    return output_type->IsUpdating();
+[[nodiscard]] inline bool IsUpdating() {
+    return PixelOutputType::Instance().IsUpdating();
 }
 
 inline void Update() {
-    auto* output_type = PixelOutputType::Get();
-    assert(output_type != nullptr);
-    return output_type->Update();
+    PixelOutputType::Instance().Update();
 }
 } // namespace pixel
 

@@ -240,7 +240,7 @@ class PixelConfiguration {
 #endif // CONFIG_PIXELDMX_ENABLE_GAMMATABLE
     }
 
-    static PixelConfiguration& Get() {
+    static PixelConfiguration& Instance() {
         assert(s_this != nullptr);
         return *s_this;
     }

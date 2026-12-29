@@ -37,8 +37,8 @@
 
 namespace json::status {
 uint32_t Pixel(char* buffer, uint32_t length) {
-    auto& configuration = PixelConfiguration::Get();
-    const auto kUserData = PixelOutputType::Get()->GetUserData();
+    auto& configuration = PixelConfiguration::Instance();
+    const auto kUserData = PixelOutputType::Instance().GetUserData();
 
     return json::helpers::Serialize(buffer, length, [&](JsonDoc& doc) {
         doc["refresh_rate"] = configuration.GetRefreshRate();

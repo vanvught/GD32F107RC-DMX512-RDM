@@ -40,7 +40,7 @@
 #endif // CONFIG_PIXELDMX_ENABLE_GAMMATABLE
 
 void PixelOutput::SetColorWS28xx(uint32_t offset, uint8_t value) {
-    auto& pixel_configuration = PixelConfiguration::Get();
+    auto& pixel_configuration = PixelConfiguration::Instance();
     assert(pixel_configuration.GetType() != pixel::LedType::kWS2801);
     assert(buffer_ != nullptr);
     assert(offset + 7 < buf_size_);
@@ -61,7 +61,7 @@ void PixelOutput::SetColorWS28xx(uint32_t offset, uint8_t value) {
 }
 
 void PixelOutput::SetPixel(uint32_t pixel_index, uint8_t red, uint8_t green, uint8_t blue) {
-    auto& pixel_configuration = PixelConfiguration::Get();
+    auto& pixel_configuration = PixelConfiguration::Instance();
     assert(pixel_index < pixel_configuration.GetCount());
 
 #ifdef CONFIG_PIXELDMX_ENABLE_GAMMATABLE
@@ -127,11 +127,11 @@ void PixelOutput::SetPixel(uint32_t pixel_index, uint8_t red, uint8_t green, uin
 }
 
 void PixelOutput::SetPixel(uint32_t pixel_index, uint8_t red, uint8_t green, uint8_t blue, uint8_t white) {
-    assert(pixel_index < PixelConfiguration::Get().GetCount());
-    assert(PixelConfiguration::Get().GetType() == pixel::LedType::kSK6812W);
+    assert(pixel_index < PixelConfiguration::Instance().GetCount());
+    assert(PixelConfiguration::Instance().GetType() == pixel::LedType::kSK6812W);
 
 #ifdef CONFIG_PIXELDMX_ENABLE_GAMMATABLE
-    const auto* gamma_table = PixelConfiguration::Get().GetGammaTable();
+    const auto* gamma_table = PixelConfiguration::Instance().GetGammaTable();
 
     red = gamma_table[red];
     green = gamma_table[green];

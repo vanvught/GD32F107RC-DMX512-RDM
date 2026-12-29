@@ -43,29 +43,29 @@ void rdm::Responder::PersonalityUpdate(uint32_t personality) {
     assert((personality - 1U) < static_cast<uint32_t>(pixel::LedType::kUndefined));
 
     const auto kType = static_cast<uint8_t>(personality - 1);
-    auto& configuration = PixelDmxConfiguration::Get();
+    auto& configuration = PixelDmxConfiguration::Instance();
     configuration.SetType(static_cast<pixel::LedType>(kType));
     configuration.Validate(1);
 
     dmxled_store::SaveType(kType);
 
-    const auto kTestPattern = PixelTestPattern::Get()->GetPattern();
+    const auto kTestPattern = PixelTestPattern::Instance().GetPattern();
 
     common::firmware::pixeldmx::Show(7, kTestPattern);
 
     if (kTestPattern == pixelpatterns::Pattern::kNone) {
-        PixelOutputType::Get()->ApplyConfiguration();
+        PixelOutputType::Instance().ApplyConfiguration();
     } else {
         DisplayUdf::Get()->ClearEndOfLine();
         DisplayUdf::Get()->Printf(6, "%s:%u", PixelPatterns::GetName(kTestPattern), static_cast<uint32_t>(kTestPattern));
     }
 #else
-    const auto kTestPattern = PixelTestPattern::Get()->GetPattern();
+    const auto kTestPattern = PixelTestPattern::Instance().GetPattern();
     common::firmware::pixeldmx::Show(7, kTestPattern);
 
     if (personality == 1) {
         if (kTestPattern == pixelpatterns::Pattern::kNone) {
-            PixelOutputType::Get()->ApplyConfiguration();
+            PixelOutputType::Instance().ApplyConfiguration();
         } else {
             DisplayUdf::Get()->ClearEndOfLine();
             DisplayUdf::Get()->Printf(6, "%s:%u", PixelPatterns::GetName(kTestPattern), static_cast<uint32_t>(kTestPattern));

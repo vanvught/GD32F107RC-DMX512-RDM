@@ -108,7 +108,7 @@ void PixelDmxParams::SetSpiSpeedHz(std::string_view value) {
 void PixelDmxParams::SetGlobalBrightness(std::string_view value) {
     uint8_t global_brightness;
 
-    if (ParseInRange<uint16_t, uint8_t>(value, 0U, 255U, &global_brightness)) {
+    if (ParseInRange<uint16_t, uint8_t>(value, 0U, UINT8_MAX, &global_brightness)) {
         store_dmxled.global_brightness = global_brightness;
     }
 }
@@ -161,7 +161,7 @@ void PixelDmxParams::Store(std::string_view buffer) {
 
 void PixelDmxParams::Set() {
     PIXELDMX_DEBUG_ENTRY();
-    auto& pixel_configuration = PixelConfiguration::Get();
+    auto& pixel_configuration = PixelConfiguration::Instance();
 
     pixel_configuration.SetType(static_cast<pixel::LedType>(store_dmxled.type));
     pixel_configuration.SetMap(static_cast<pixel::LedMap>(store_dmxled.map));
@@ -173,7 +173,7 @@ void PixelDmxParams::Set() {
     pixel_configuration.SetEnableGammaCorrection(common::IsFlagSet(store_dmxled.flags, Flags::Flag::kEnableGamma));
     pixel_configuration.SetGammaTable(store_dmxled.gamma_value);
 #endif // CONFIG_PIXELDMX_ENABLE_GAMMATABLE
-    auto& pixel_dmx_configuration = PixelDmxConfiguration::Get();
+    auto& pixel_dmx_configuration = PixelDmxConfiguration::Instance();
     pixel_dmx_configuration.SetGroupingCount(store_dmxled.grouping_count);
 #ifdef OUTPUT_DMX_PIXEL_MULTI
     pixel_dmx_configuration.SetOutputPorts(store_dmxled.active_outputs);
@@ -222,13 +222,13 @@ void PixelDmxParams::Set() {
 
     const auto kTestPattern = static_cast<pixelpatterns::Pattern>(store_dmxled.test_pattern);
 
-    if (kTestPattern != PixelTestPattern::Get()->GetPattern()) {
-        const auto kIsSet = PixelTestPattern::Get()->SetPattern(kTestPattern);
+    if (kTestPattern != PixelTestPattern::Instance().GetPattern()) {
+        const auto kIsSet = PixelTestPattern::Instance().SetPattern(kTestPattern);
 
         if (kIsSet) {
-            PixelOutputType::Get()->Blackout();
+            PixelOutputType::Instance().Blackout();
 #if defined(DMXNODE_TYPE_ARTNET) || defined(DMXNODE_TYPE_E131)
-            if (static_cast<pixelpatterns::Pattern>(kTestPattern) == pixelpatterns::Pattern::kNone) {
+            if (kTestPattern == pixelpatterns::Pattern::kNone) {
                 DmxNodeNodeType::Get()->SetOutput(&DmxNodeOutputType::Get());
             } else {
                 DmxNodeNodeType::Get()->SetOutput(nullptr);

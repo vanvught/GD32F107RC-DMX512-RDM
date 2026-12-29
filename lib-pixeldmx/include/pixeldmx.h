@@ -285,7 +285,7 @@ class PixelDmx final : public PixelDmxConfiguration {
         output_type_.FullOn();
     }
 
-    void Print() OVERRIDE { PixelDmxConfiguration::Get().Print(); }
+    void Print() OVERRIDE { PixelDmxConfiguration::Instance().Print(); }
 
     // RDM
     bool SetDmxStartAddress(uint16_t dmx_start_address) OVERRIDE {
@@ -307,12 +307,12 @@ class PixelDmx final : public PixelDmxConfiguration {
     }
 
 #ifdef RDM_RESPONDER
-    uint16_t GetDmxStartAddress() OVERRIDE { return PixelDmxConfiguration::Get().GetDmxStartAddress(); }
+    uint16_t GetDmxStartAddress() OVERRIDE { return PixelDmxConfiguration::Instance().GetDmxStartAddress(); }
 
-    uint16_t GetDmxFootprint() OVERRIDE { return PixelDmxConfiguration::Get().GetDmxFootprint(); }
+    uint16_t GetDmxFootprint() OVERRIDE { return PixelDmxConfiguration::Instance().GetDmxFootprint(); }
 
     bool GetSlotInfo(uint16_t slotoffset, rdm::slotinfo::SlotInfo& slot_info) OVERRIDE {
-        auto& pixeldmx_configuration = PixelDmxConfiguration::Get();
+        auto& pixeldmx_configuration = PixelDmxConfiguration::Instance();
 
         if (slotoffset >= pixeldmx_configuration.GetDmxFootprint()) {
             return false;
