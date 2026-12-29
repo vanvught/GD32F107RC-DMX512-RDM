@@ -33,6 +33,7 @@
 #include "json/displayudfparams.h"
 #include "rdm_device.h"
 #include "rdm_responder.h"
+#include "rdm_sensors.h"
 #include "rdm_personality.h"
 #include "json/pixeldmxparams.h"
 #include "pixeldmxparamsrdm.h"
@@ -152,6 +153,7 @@ int main() { // NOLINT
         watchdog::Feed();
         rdm_responder.Run();
         pixel_test_pattern.Run();
+        rdm::Sensors::Get()->Run();
         display.Run();
         board::Run();
 #ifndef NO_EMAC
